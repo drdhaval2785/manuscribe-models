@@ -11,6 +11,7 @@
    "id": "pack-20261124-p1-s1",
    "manifest": "packs/pack-20261124-p1-s1/manifest.json",
    "created": "2026-11-24T05:39:04",
+   "script": "sa-Deva",
    "pipeline_version": 1,
    "spacer_version": 1,
    "needs": {
@@ -30,6 +31,7 @@
    "id": "pack-20261124b-p1-s1",
    "manifest": "packs/pack-20261124b-p1-s1/manifest.json",
    "created": "2026-11-24T15:05:01",
+   "script": "sa-Deva",
    "pipeline_version": 1,
    "spacer_version": 1,
    "needs": {
@@ -49,6 +51,7 @@
    "id": "pack-20261126-p2-s1",
    "manifest": "packs/pack-20261126-p2-s1/manifest.json",
    "created": "2026-11-26T20:18:05",
+   "script": "sa-Deva",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -68,6 +71,7 @@
    "id": "pack-20261127-p2-s1",
    "manifest": "packs/pack-20261127-p2-s1/manifest.json",
    "created": "2026-11-27T13:12:05",
+   "script": "sa-Deva",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -87,6 +91,7 @@
    "id": "pack-20261128-p2-s1",
    "manifest": "packs/pack-20261128-p2-s1/manifest.json",
    "created": "2026-11-28T10:42:37",
+   "script": "sa-Deva",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -106,6 +111,7 @@
    "id": "pack-20261128b-p2-s1",
    "manifest": "packs/pack-20261128b-p2-s1/manifest.json",
    "created": "2026-11-28T13:19:55",
+   "script": "sa-Deva",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
