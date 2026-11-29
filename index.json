@@ -1,17 +1,22 @@
 {
  "schema": 1,
- "updated": "2026-11-28T13:36:43",
+ "updated": "2026-11-29T23:45:51",
  "software": {
   "devanagari-manuscript-ocr": "0.14.0",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
  },
  "latest": "pack-20261128b-p2-s1",
+ "latest_by_script": {
+  "sa-Deva": "pack-20261128b-p2-s1",
+  "la-Latn": "adapted-catmus-medieval-1.6.0"
+ },
  "packs": [
   {
    "id": "pack-20261124-p1-s1",
    "manifest": "packs/pack-20261124-p1-s1/manifest.json",
    "created": "2026-11-24T05:39:04",
    "script": "sa-Deva",
+   "origin": "manuscribe",
    "pipeline_version": 1,
    "spacer_version": 1,
    "needs": {
@@ -32,6 +37,7 @@
    "manifest": "packs/pack-20261124b-p1-s1/manifest.json",
    "created": "2026-11-24T15:05:01",
    "script": "sa-Deva",
+   "origin": "manuscribe",
    "pipeline_version": 1,
    "spacer_version": 1,
    "needs": {
@@ -52,6 +58,7 @@
    "manifest": "packs/pack-20261126-p2-s1/manifest.json",
    "created": "2026-11-26T20:18:05",
    "script": "sa-Deva",
+   "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -72,6 +79,7 @@
    "manifest": "packs/pack-20261127-p2-s1/manifest.json",
    "created": "2026-11-27T13:12:05",
    "script": "sa-Deva",
+   "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -92,6 +100,7 @@
    "manifest": "packs/pack-20261128-p2-s1/manifest.json",
    "created": "2026-11-28T10:42:37",
    "script": "sa-Deva",
+   "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -112,6 +121,7 @@
    "manifest": "packs/pack-20261128b-p2-s1/manifest.json",
    "created": "2026-11-28T13:19:55",
    "script": "sa-Deva",
+   "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {
@@ -126,6 +136,25 @@
     "spacer": "full_e10_s1"
    },
    "licence": "segmenter, recogniser, language model CC BY-NC-SA 4.0; spacer CC BY-SA 4.0"
+  },
+  {
+   "id": "adapted-catmus-medieval-1.6.0",
+   "manifest": "packs/adapted-catmus-medieval-1.6.0/manifest.json",
+   "created": "2026-11-29T23:45:50",
+   "script": "la-Latn",
+   "origin": "adapted",
+   "pipeline_version": 3,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 3
+   },
+   "bytes": 23950599,
+   "models": {
+    "segmenter": "tseg1",
+    "recogniser": "CATMuS Medieval 1.6.0"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser CC BY 4.0"
   }
  ],
  "runtimes": {
