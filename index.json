@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-29T23:45:51",
+ "updated": "2026-11-30T07:14:27",
  "software": {
   "devanagari-manuscript-ocr": "0.14.0",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -8,7 +8,8 @@
  "latest": "pack-20261128b-p2-s1",
  "latest_by_script": {
   "sa-Deva": "pack-20261128b-p2-s1",
-  "la-Latn": "adapted-catmus-medieval-1.6.0"
+  "la-Latn": "adapted-catmus-medieval-1.6.0",
+  "ja-Jpan": "adapted-ndl-kotenseki-lite-1.4.3"
  },
  "packs": [
   {
@@ -155,6 +156,25 @@
     "recogniser": "CATMuS Medieval 1.6.0"
    },
    "licence": "segmenter CC BY-NC-SA 4.0; recogniser CC BY 4.0"
+  },
+  {
+   "id": "adapted-ndl-kotenseki-lite-1.4.3",
+   "manifest": "packs/adapted-ndl-kotenseki-lite-1.4.3/manifest.json",
+   "created": "2026-11-30T06:51:07",
+   "script": "ja-Jpan",
+   "origin": "adapted",
+   "pipeline_version": 4,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 4
+   },
+   "bytes": 82682653,
+   "models": {
+    "segmenter": "NDL古典籍OCR-Lite 1.4.3 (RTMDet-s)",
+    "recogniser": "NDL古典籍OCR-Lite 1.4.3 (PARSeq tiny)"
+   },
+   "licence": "CC BY 4.0"
   }
  ],
  "runtimes": {

@@ -20,9 +20,12 @@ by stage fixtures. Made with devanagari-manuscript-ocr 0.14.0, for Manuscribe 0.
 
 Packs for other scripts are outside models adapted for Manuscribe (`origin` "adapted" in the index; `python -m
 msocr.adapt`): a model someone else made and published, converted to ONNX where it was not, and read as its makers
-prepared their lines (the recogniser's `prepare` and `decode` in the manifest). Each keeps its source's licence, and its
-manifest names the source, its makers and where it was published; `index.json` gives each pack's language and script,
-and `latest_by_script` the newest of each.
+prepared their lines (the recogniser's `prepare` and `decode` in the manifest; a segmenter of another `kind`, such as
+NDL's line detector, with its own `prepare`). Each keeps its source's licence, and its manifest names the source, its
+makers and where it was published. A model already published in a form the browser runs is not copied here: its
+manifest's `fetch` gives the address Manuscribe fetches it from (the makers' own, at a fixed version), and its checksum,
+which Manuscribe checks as for any file of a pack. `index.json` gives each pack's language and script, and
+`latest_by_script` the newest of each.
 
 Licences: the models' weights as LICENSE.md and each pack's manifest say (from 27 November 2026 the segmenter, the
 recogniser and the language model CC BY-NC-SA 4.0, the word spacer CC BY-SA 4.0; earlier packs CC BY-SA 4.0 throughout;
