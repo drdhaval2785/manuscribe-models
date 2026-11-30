@@ -16,7 +16,7 @@ browser; recognition then runs on the device, offline, and nothing is sent anywh
 
 The packs are made by [devanagari-manuscript-ocr](https://github.com/drdhaval2785/devanagari-manuscript-ocr) (`python -m msocr.export_onnx`, then
 `python -m msocr.site`); its reference pipeline in Python and Manuscribe's JavaScript are held to give the same output
-by stage fixtures. Made with devanagari-manuscript-ocr 0.14.0, for Manuscribe 0.14.0.
+by stage fixtures. Made with devanagari-manuscript-ocr 0.14.1, for Manuscribe 0.14.1.
 
 Packs for other scripts are outside models adapted for Manuscribe (`origin` "adapted" in the index; `python -m
 msocr.adapt`): a model someone else made and published, converted to ONNX where it was not, and read as its makers

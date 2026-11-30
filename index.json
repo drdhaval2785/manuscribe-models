@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated": "2026-11-30T07:14:27",
+ "updated": "2026-11-30T07:35:20",
  "software": {
-  "devanagari-manuscript-ocr": "0.14.0",
+  "devanagari-manuscript-ocr": "0.14.1",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
  },
  "latest": "pack-20261128b-p2-s1",
