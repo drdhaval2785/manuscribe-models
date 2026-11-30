@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-30T13:52:55",
+ "updated": "2026-11-30T14:52:23",
  "software": {
   "devanagari-manuscript-ocr": "0.14.1",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -18,8 +18,12 @@
   "cu-Cyrl": "adapted-ppocrv6-small-cyrl",
   "ka-Geor": "adapted-ppocrv6-small-geor",
   "xcl-Armn": "adapted-ppocrv6-small-armn",
-  "gez-Ethi": "adapted-ppocrv6-small-ethi",
-  "ml-Mlym": "adapted-ppocrv6-small-mlym"
+  "gez-Ethi": "adapted-ppocrv6-ethiopic-medium",
+  "ml-Mlym": "adapted-ppocrv6-small-mlym",
+  "he-Samr": "adapted-sinai-samaritan-v4",
+  "cu-Glag": "adapted-rabus-crnn-glagolitic",
+  "km-Khmr": "adapted-thaocr-crnn-v3",
+  "my-Mymr": "adapted-pndaza-burmese-kraken"
  },
  "packs": [
   {
@@ -394,6 +398,101 @@
     "recogniser": "PP-OCRv6 (small)"
    },
    "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-sinai-samaritan-v4",
+   "manifest": "packs/adapted-sinai-samaritan-v4/manifest.json",
+   "created": "2026-11-30T14:10:06",
+   "script": "he-Samr",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 23609310,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "Sinai Samaritan recogniser v4"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser MIT"
+  },
+  {
+   "id": "adapted-rabus-crnn-glagolitic",
+   "manifest": "packs/adapted-rabus-crnn-glagolitic/manifest.json",
+   "created": "2026-11-30T14:15:40",
+   "script": "cu-Glag",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 28875118,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "CRNN-CTC Glagolitic (Rabus)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-ethiopic-medium",
+   "manifest": "packs/adapted-ppocrv6-ethiopic-medium/manifest.json",
+   "created": "2026-11-30T14:18:34",
+   "script": "gez-Ethi",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 71078532,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "Pre-Alpha PP-OCRv6 (medium) Ethiopic"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-thaocr-crnn-v3",
+   "manifest": "packs/adapted-thaocr-crnn-v3/manifest.json",
+   "created": "2026-11-30T14:21:19",
+   "script": "km-Khmr",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 26612347,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "ThaOCR line recogniser (CRNN-CTC M v3)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-pndaza-burmese-kraken",
+   "manifest": "packs/adapted-pndaza-burmese-kraken/manifest.json",
+   "created": "2026-11-30T14:21:49",
+   "script": "my-Mymr",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 23736523,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "Burmese Kraken OCR"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser CC BY 4.0"
   }
  ],
  "runtimes": {

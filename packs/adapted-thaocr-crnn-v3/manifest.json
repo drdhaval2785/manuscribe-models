@@ -1,0 +1,157 @@
+{
+ "pack": "adapted-thaocr-crnn-v3",
+ "created": "2026-11-30T14:21:19",
+ "origin": "adapted",
+ "script": "km-Khmr",
+ "pipeline_version": 6,
+ "spacer_version": null,
+ "runtime": "ONNX Runtime (Web 1.31.1)",
+ "needs": {
+  "runtime": "onnxruntime-web-1.31.1",
+  "pipeline_version": 6
+ },
+ "models": {
+  "segmenter": {
+   "file": "segmenter.onnx",
+   "sha256": "020ce1f9917956ef9fa57c695a12d6799140c5eea1d1a8aea6b3db874318f833",
+   "bytes": 7548882,
+   "source": "data/tseg/models/tseg-latn1/best.pt",
+   "max_diff_from_pytorch": 1.4781951904296875e-05,
+   "licence": "CC BY-NC-SA 4.0",
+   "run": "tseg-latn1",
+   "order": "xycut",
+   "input": {
+    "name": "x",
+    "dtype": "float32",
+    "shape": [
+     1,
+     1,
+     960,
+     "w"
+    ],
+    "meaning": "the page in grey, ink high (1 - grey/255), scaled to height 960, padded with 0 to a width that is a multiple of 16"
+   },
+   "output": {
+    "name": "y",
+    "dtype": "float32",
+    "shape": [
+     1,
+     3,
+     960,
+     "w"
+    ],
+    "meaning": "channel 0: baseline logit; 1 and 2: distance up and down from the baseline, divided by 64.0"
+   },
+   "card": {
+    "learned_from": [
+     {
+      "id": "cremma-lat",
+      "title": "CREMMA Medii Aevi",
+      "url": "https://github.com/HTR-United/CREMMA-Medieval-LAT",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "eutyches",
+      "title": "Eutyches",
+      "url": "https://github.com/malamatenia/Eutyches",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "htromance-lat",
+      "title": "HTRomance, Medieval Latin",
+      "url": "https://github.com/HTRomance-Project/medieval-latin",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "htromance-spain",
+      "title": "HTRomance, Medieval Spain",
+      "url": "https://github.com/HTRomance-Project/middle-ages-in-spain",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "iforal",
+      "title": "iForal",
+      "url": "https://github.com/Arch-W/iForal-Dataset",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "liber",
+      "title": "Liber",
+      "url": "https://github.com/CIHAM-HTR/Liber",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "parisbible",
+      "title": "Paris Bible Project",
+      "url": "https://github.com/parisbible/ground_truth",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "rescribe-caroline",
+      "title": "Caroline Minuscule by Rescribe",
+      "url": "https://github.com/rescribe/carolineminuscule-groundtruth",
+      "licence": "CC BY 4.0"
+     }
+    ],
+    "pages": 569,
+    "validation_f1": 0.9639962273815674,
+    "from": "data/tseg/models/tseg1/best.pt",
+    "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
+   },
+   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+  },
+  "recogniser": {
+   "file": "recogniser.onnx",
+   "sha256": "1c32cd5a6c53db6c03de5b5c25198779f7a69ab2c9fe3c139f8312ff812f1f9b",
+   "bytes": 19060368,
+   "chars": "recogniser_chars.json",
+   "classes": 195,
+   "licence": "Apache-2.0",
+   "run": "ThaOCR line recogniser (CRNN-CTC M v3)",
+   "prepare": {
+    "height": 48,
+    "pad": 0,
+    "stride": 4,
+    "scale": "pm1"
+   },
+   "decode": {
+    "kind": "ctc",
+    "layout": "TNC",
+    "blank": 0,
+    "normal": "NFC"
+   },
+   "source": {
+    "name": "ThaOCR line recogniser (CRNN-CTC M v3)",
+    "homepage": "https://huggingface.co/Thareah/ThaOCR-models",
+    "url": "https://huggingface.co/Thareah/ThaOCR-models/resolve/10554a68f9c75212ec6000b5a57429f0d51e84d3/rec/crnn_m_v3_owner.onnx",
+    "sha256": "1c32cd5a6c53db6c03de5b5c25198779f7a69ab2c9fe3c139f8312ff812f1f9b",
+    "licence": "Apache-2.0",
+    "credit": "Thareah (ThaOCR), for Khmer documents: one recogniser of Khmer and English, print and handwriting, also under official stamps; 0.23 % of letters wrong on printed Khmer, 12.8 % on real handwriting (modern hands; Khmer palm-leaf manuscripts it never learned)",
+    "format": "ONNX",
+    "converted": "none: the makers' ONNX file, fetched from them"
+   },
+   "card": {
+    "classes": 195
+   },
+   "fetch": "https://huggingface.co/Thareah/ThaOCR-models/resolve/10554a68f9c75212ec6000b5a57429f0d51e84d3/rec/crnn_m_v3_owner.onnx"
+  }
+ },
+ "files": {
+  "pipeline.json": {
+   "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
+   "bytes": 1928
+  },
+  "recogniser_chars.json": {
+   "sha256": "33952eee67b92283c1be3859c191d9bc5ad9b23a9f85a1323200a3eebf8a3ef6",
+   "bytes": 1169
+  }
+ },
+ "licence": "recogniser Apache-2.0 (ThaOCR line recogniser (CRNN-CTC M v3)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",
+ "page_height": {
+  "median": 1600,
+  "about": "the height a side's leaf is drawn at for this pack, in px"
+ },
+ "software": {
+  "devanagari-manuscript-ocr": "0.14.1"
+ }
+}
