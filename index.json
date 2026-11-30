@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-30T14:52:23",
+ "updated": "2026-11-30T15:19:37",
  "software": {
   "devanagari-manuscript-ocr": "0.14.1",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -23,7 +23,12 @@
   "he-Samr": "adapted-sinai-samaritan-v4",
   "cu-Glag": "adapted-rabus-crnn-glagolitic",
   "km-Khmr": "adapted-thaocr-crnn-v3",
-  "my-Mymr": "adapted-pndaza-burmese-kraken"
+  "my-Mymr": "adapted-pndaza-burmese-kraken",
+  "ko-Kore": "adapted-paddle-ppocrv5-korean",
+  "ta-Taml": "adapted-paddle-ppocrv5-ta",
+  "te-Telu": "adapted-paddle-ppocrv5-te",
+  "th-Thai": "adapted-paddle-ppocrv5-th",
+  "kn-Knda": "adapted-easyocr-kannada-g2"
  },
  "packs": [
   {
@@ -493,6 +498,101 @@
     "recogniser": "Burmese Kraken OCR"
    },
    "licence": "segmenter CC BY-NC-SA 4.0; recogniser CC BY 4.0"
+  },
+  {
+   "id": "adapted-paddle-ppocrv5-korean",
+   "manifest": "packs/adapted-paddle-ppocrv5-korean/manifest.json",
+   "created": "2026-11-30T15:11:37",
+   "script": "ko-Kore",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 21052890,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PaddleOCR PP-OCRv5 mobile (Korean)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-paddle-ppocrv5-ta",
+   "manifest": "packs/adapted-paddle-ppocrv5-ta/manifest.json",
+   "created": "2026-11-30T15:11:37",
+   "script": "ta-Taml",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 15439770,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PaddleOCR PP-OCRv5 mobile (Tamil)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-paddle-ppocrv5-te",
+   "manifest": "packs/adapted-paddle-ppocrv5-te/manifest.json",
+   "created": "2026-11-30T15:11:37",
+   "script": "te-Telu",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 15453027,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PaddleOCR PP-OCRv5 mobile (Telugu)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-paddle-ppocrv5-th",
+   "manifest": "packs/adapted-paddle-ppocrv5-th/manifest.json",
+   "created": "2026-11-30T15:11:37",
+   "script": "th-Thai",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 15445171,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PaddleOCR PP-OCRv5 mobile (Thai)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-easyocr-kannada-g2",
+   "manifest": "packs/adapted-easyocr-kannada-g2/manifest.json",
+   "created": "2026-11-30T15:17:24",
+   "script": "kn-Knda",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 22759691,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "EasyOCR Kannada (generation 2)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
   }
  ],
  "runtimes": {

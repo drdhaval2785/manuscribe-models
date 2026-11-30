@@ -1,0 +1,160 @@
+{
+ "pack": "adapted-paddle-ppocrv5-ta",
+ "created": "2026-11-30T15:11:37",
+ "origin": "adapted",
+ "script": "ta-Taml",
+ "pipeline_version": 6,
+ "spacer_version": null,
+ "runtime": "ONNX Runtime (Web 1.31.1)",
+ "needs": {
+  "runtime": "onnxruntime-web-1.31.1",
+  "pipeline_version": 6
+ },
+ "models": {
+  "segmenter": {
+   "file": "segmenter.onnx",
+   "sha256": "020ce1f9917956ef9fa57c695a12d6799140c5eea1d1a8aea6b3db874318f833",
+   "bytes": 7548882,
+   "source": "data/tseg/models/tseg-latn1/best.pt",
+   "max_diff_from_pytorch": 1.4781951904296875e-05,
+   "licence": "CC BY-NC-SA 4.0",
+   "run": "tseg-latn1",
+   "order": "xycut",
+   "input": {
+    "name": "x",
+    "dtype": "float32",
+    "shape": [
+     1,
+     1,
+     960,
+     "w"
+    ],
+    "meaning": "the page in grey, ink high (1 - grey/255), scaled to height 960, padded with 0 to a width that is a multiple of 16"
+   },
+   "output": {
+    "name": "y",
+    "dtype": "float32",
+    "shape": [
+     1,
+     3,
+     960,
+     "w"
+    ],
+    "meaning": "channel 0: baseline logit; 1 and 2: distance up and down from the baseline, divided by 64.0"
+   },
+   "card": {
+    "learned_from": [
+     {
+      "id": "cremma-lat",
+      "title": "CREMMA Medii Aevi",
+      "url": "https://github.com/HTR-United/CREMMA-Medieval-LAT",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "eutyches",
+      "title": "Eutyches",
+      "url": "https://github.com/malamatenia/Eutyches",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "htromance-lat",
+      "title": "HTRomance, Medieval Latin",
+      "url": "https://github.com/HTRomance-Project/medieval-latin",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "htromance-spain",
+      "title": "HTRomance, Medieval Spain",
+      "url": "https://github.com/HTRomance-Project/middle-ages-in-spain",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "iforal",
+      "title": "iForal",
+      "url": "https://github.com/Arch-W/iForal-Dataset",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "liber",
+      "title": "Liber",
+      "url": "https://github.com/CIHAM-HTR/Liber",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "parisbible",
+      "title": "Paris Bible Project",
+      "url": "https://github.com/parisbible/ground_truth",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "rescribe-caroline",
+      "title": "Caroline Minuscule by Rescribe",
+      "url": "https://github.com/rescribe/carolineminuscule-groundtruth",
+      "licence": "CC BY 4.0"
+     }
+    ],
+    "pages": 569,
+    "validation_f1": 0.9639962273815674,
+    "from": "data/tseg/models/tseg1/best.pt",
+    "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
+   },
+   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+  },
+  "recogniser": {
+   "file": "recogniser.onnx",
+   "sha256": "c6d2b682d2a0ea4cb1fccdba295976f93fd439964d16cdc666cadef531accbee",
+   "bytes": 7885691,
+   "chars": "recogniser_chars.json",
+   "classes": 515,
+   "licence": "Apache-2.0",
+   "run": "PaddleOCR PP-OCRv5 mobile (Tamil)",
+   "prepare": {
+    "height": 48,
+    "channels": "BGR",
+    "scale": "pm1",
+    "stride": 8,
+    "min_width": 320,
+    "fill": 0
+   },
+   "decode": {
+    "kind": "ctc",
+    "layout": "NTC",
+    "blank": 0,
+    "normal": "NFC",
+    "probs": true
+   },
+   "source": {
+    "name": "PaddleOCR PP-OCRv5 mobile (Tamil)",
+    "homepage": "https://huggingface.co/PaddlePaddle/ta_PP-OCRv5_mobile_rec_onnx",
+    "url": "https://huggingface.co/PaddlePaddle/ta_PP-OCRv5_mobile_rec_onnx/resolve/0db89798af0d5218fad9ea7ace0557526e9077f1/inference.onnx",
+    "sha256": "c6d2b682d2a0ea4cb1fccdba295976f93fd439964d16cdc666cadef531accbee",
+    "licence": "Apache-2.0",
+    "credit": "PaddlePaddle (Baidu), PaddleOCR's PP-OCRv5 mobile recogniser for Tamil, made for printed text and text in photographs; 94.2 % of whole lines read right on its makers' test lines; manuscripts it never learned",
+    "format": "ONNX",
+    "converted": "none: the makers' ONNX file, fetched from them"
+   },
+   "card": {
+    "classes": 515
+   },
+   "fetch": "https://huggingface.co/PaddlePaddle/ta_PP-OCRv5_mobile_rec_onnx/resolve/0db89798af0d5218fad9ea7ace0557526e9077f1/inference.onnx"
+  }
+ },
+ "files": {
+  "pipeline.json": {
+   "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
+   "bytes": 1928
+  },
+  "recogniser_chars.json": {
+   "sha256": "76d1724c9739f53f336336e72762147fba9e23d818b5be056fd5c0f5a8b37c2c",
+   "bytes": 3269
+  }
+ },
+ "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 mobile (Tamil)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",
+ "page_height": {
+  "median": 2400,
+  "about": "the height a side's leaf is drawn at for this pack, in px"
+ },
+ "software": {
+  "devanagari-manuscript-ocr": "0.14.1"
+ }
+}
