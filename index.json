@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-30T12:44:19",
+ "updated": "2026-11-30T13:52:55",
  "software": {
   "devanagari-manuscript-ocr": "0.14.1",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -11,7 +11,15 @@
   "la-Latn": "adapted-catmus-medieval-1.6.0-latn1",
   "ja-Jpan": "adapted-ndl-kotenseki-lite-1.4.3",
   "lzh-Hant": "adapted-chat-0",
-  "grc-Grek": "adapted-greekhtr-s9-12"
+  "grc-Grek": "adapted-greekhtr-s9-12",
+  "ar-Arab": "adapted-ppocrv6-small-arab",
+  "he-Hebr": "adapted-ppocrv6-small-hebr",
+  "syr-Syrc": "adapted-ppocrv6-small-syrc",
+  "cu-Cyrl": "adapted-ppocrv6-small-cyrl",
+  "ka-Geor": "adapted-ppocrv6-small-geor",
+  "xcl-Armn": "adapted-ppocrv6-small-armn",
+  "gez-Ethi": "adapted-ppocrv6-small-ethi",
+  "ml-Mlym": "adapted-ppocrv6-small-mlym"
  },
  "packs": [
   {
@@ -234,6 +242,158 @@
     "recogniser": "GreekHTR, 9th-12th c. minuscule (NFC)"
    },
    "licence": "segmenter CC BY-NC-SA 4.0; recogniser CC BY-SA 4.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-arab",
+   "manifest": "packs/adapted-ppocrv6-small-arab/manifest.json",
+   "created": "2026-11-30T13:41:37",
+   "script": "ar-Arab",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-hebr",
+   "manifest": "packs/adapted-ppocrv6-small-hebr/manifest.json",
+   "created": "2026-11-30T13:51:10",
+   "script": "he-Hebr",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-syrc",
+   "manifest": "packs/adapted-ppocrv6-small-syrc/manifest.json",
+   "created": "2026-11-30T13:51:17",
+   "script": "syr-Syrc",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-cyrl",
+   "manifest": "packs/adapted-ppocrv6-small-cyrl/manifest.json",
+   "created": "2026-11-30T13:51:23",
+   "script": "cu-Cyrl",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-geor",
+   "manifest": "packs/adapted-ppocrv6-small-geor/manifest.json",
+   "created": "2026-11-30T13:51:29",
+   "script": "ka-Geor",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-armn",
+   "manifest": "packs/adapted-ppocrv6-small-armn/manifest.json",
+   "created": "2026-11-30T13:51:34",
+   "script": "xcl-Armn",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-ethi",
+   "manifest": "packs/adapted-ppocrv6-small-ethi/manifest.json",
+   "created": "2026-11-30T13:51:40",
+   "script": "gez-Ethi",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-ppocrv6-small-mlym",
+   "manifest": "packs/adapted-ppocrv6-small-mlym/manifest.json",
+   "created": "2026-11-30T13:51:45",
+   "script": "ml-Mlym",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 20522385,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "PP-OCRv6 (small)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
   }
  ],
  "runtimes": {
