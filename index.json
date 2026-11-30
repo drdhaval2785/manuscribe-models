@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-30T10:45:46",
+ "updated": "2026-11-30T12:44:19",
  "software": {
   "devanagari-manuscript-ocr": "0.14.1",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -10,7 +10,8 @@
   "sa-Deva": "pack-20261128b-p2-s1",
   "la-Latn": "adapted-catmus-medieval-1.6.0-latn1",
   "ja-Jpan": "adapted-ndl-kotenseki-lite-1.4.3",
-  "lzh-Hant": "adapted-chat-0"
+  "lzh-Hant": "adapted-chat-0",
+  "grc-Grek": "adapted-greekhtr-s9-12"
  },
  "packs": [
   {
@@ -214,6 +215,25 @@
     "recogniser": "CHAT v0 (chat_rec)"
    },
    "licence": "segmenter CC BY 4.0; recogniser CC BY-NC 4.0"
+  },
+  {
+   "id": "adapted-greekhtr-s9-12",
+   "manifest": "packs/adapted-greekhtr-s9-12/manifest.json",
+   "created": "2026-11-30T12:44:19",
+   "script": "grc-Grek",
+   "origin": "adapted",
+   "pipeline_version": 5,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 5
+   },
+   "bytes": 27734513,
+   "models": {
+    "segmenter": "tseg-latn1",
+    "recogniser": "GreekHTR, 9th-12th c. minuscule (NFC)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser CC BY-SA 4.0"
   }
  ],
  "runtimes": {

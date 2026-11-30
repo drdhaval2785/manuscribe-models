@@ -1,0 +1,609 @@
+{
+ "pack": "adapted-greekhtr-s9-12",
+ "created": "2026-11-30T12:44:19",
+ "origin": "adapted",
+ "script": "grc-Grek",
+ "pipeline_version": 5,
+ "spacer_version": null,
+ "runtime": "ONNX Runtime (Web 1.31.1)",
+ "needs": {
+  "runtime": "onnxruntime-web-1.31.1",
+  "pipeline_version": 5
+ },
+ "models": {
+  "segmenter": {
+   "file": "segmenter.onnx",
+   "sha256": "020ce1f9917956ef9fa57c695a12d6799140c5eea1d1a8aea6b3db874318f833",
+   "bytes": 7548882,
+   "source": "data/tseg/models/tseg-latn1/best.pt",
+   "max_diff_from_pytorch": 1.4781951904296875e-05,
+   "licence": "CC BY-NC-SA 4.0",
+   "run": "tseg-latn1",
+   "order": "xycut",
+   "input": {
+    "name": "x",
+    "dtype": "float32",
+    "shape": [
+     1,
+     1,
+     960,
+     "w"
+    ],
+    "meaning": "the page in grey, ink high (1 - grey/255), scaled to height 960, padded with 0 to a width that is a multiple of 16"
+   },
+   "output": {
+    "name": "y",
+    "dtype": "float32",
+    "shape": [
+     1,
+     3,
+     960,
+     "w"
+    ],
+    "meaning": "channel 0: baseline logit; 1 and 2: distance up and down from the baseline, divided by 64.0"
+   },
+   "card": {
+    "learned_from": [
+     {
+      "id": "cremma-lat",
+      "title": "CREMMA Medii Aevi",
+      "url": "https://github.com/HTR-United/CREMMA-Medieval-LAT",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "eutyches",
+      "title": "Eutyches",
+      "url": "https://github.com/malamatenia/Eutyches",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "htromance-lat",
+      "title": "HTRomance, Medieval Latin",
+      "url": "https://github.com/HTRomance-Project/medieval-latin",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "htromance-spain",
+      "title": "HTRomance, Medieval Spain",
+      "url": "https://github.com/HTRomance-Project/middle-ages-in-spain",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "iforal",
+      "title": "iForal",
+      "url": "https://github.com/Arch-W/iForal-Dataset",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "liber",
+      "title": "Liber",
+      "url": "https://github.com/CIHAM-HTR/Liber",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "parisbible",
+      "title": "Paris Bible Project",
+      "url": "https://github.com/parisbible/ground_truth",
+      "licence": "CC BY 4.0"
+     },
+     {
+      "id": "rescribe-caroline",
+      "title": "Caroline Minuscule by Rescribe",
+      "url": "https://github.com/rescribe/carolineminuscule-groundtruth",
+      "licence": "CC BY 4.0"
+     }
+    ],
+    "pages": 569,
+    "validation_f1": 0.9639962273815674,
+    "from": "data/tseg/models/tseg1/best.pt",
+    "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
+   }
+  },
+  "recogniser": {
+   "file": "recogniser.onnx",
+   "sha256": "0aba24ad3e0cf356ce0c0e489d24ec30d893f06b0cd02922cacd938906029832",
+   "bytes": 20182413,
+   "chars": "recogniser_chars.json",
+   "classes": 206,
+   "licence": "CC BY-SA 4.0",
+   "run": "GreekHTR, 9th-12th c. minuscule (NFC)",
+   "prepare": {
+    "height": 120,
+    "pad": 16,
+    "stride": 8
+   },
+   "decode": {
+    "kind": "ctc",
+    "layout": "NC1T",
+    "blank": 0,
+    "normal": "NFC"
+   },
+   "source": {
+    "name": "GreekHTR, 9th-12th c. minuscule (NFC)",
+    "homepage": "https://doi.org/10.5281/zenodo.15838142",
+    "url": "https://zenodo.org/api/records/15838142/files/greek_minuscule_s9-12_NFC.mlmodel/content",
+    "sha256": "8bd7dbf64350fde6e87aef628e491bdcaa7a4403aafba7b713c40612bf982aef",
+    "licence": "CC BY-SA 4.0",
+    "credit": "Annette von Stockhausen (Berlin-Brandenburgische Akademie der Wissenschaften, Patristic Text Archive): Greek minuscule of the 9th to the 12th century; a preview, its training data yet to be published; 95.0 % accuracy on its makers' validation",
+    "format": "kraken mlmodel",
+    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 0.00019"
+   },
+   "card": {
+    "vgsl": "[1,120,0,1 Cr{C_0}3,13,32 Do{Do_1}0.1,2 Mp{Mp_2}2,2 Cr{C_3}3,13,32 Do{Do_4}0.1,2 Mp{Mp_5}2,2 Cr{C_6}3,9,64 Do{Do_7}0.1,2 Mp{Mp_8}2,2 Cr{C_9}3,9,64 Do{Do_10}0.1,2 S{S_11}1(1x0)1,3 Lbx{L_12}200 Do{Do_13}0.1,2 Lbx{L_14}200 Do.{Do_15}1,2 Lbx{L_16}200 Do{Do_17}0.1,2 Lbx{L_18}200 Do{Do_19} O{O_20}1c206]",
+    "accuracy": [
+     [
+      5308,
+      0.0
+     ],
+     [
+      10616,
+      0.10071768405773728
+     ],
+     [
+      15924,
+      0.281348278364648
+     ],
+     [
+      21232,
+      0.7299008144504475
+     ],
+     [
+      26540,
+      0.8345294734295622
+     ],
+     [
+      31848,
+      0.8758971050721716
+     ],
+     [
+      37156,
+      0.8984356100314491
+     ],
+     [
+      42464,
+      0.9029513748891218
+     ],
+     [
+      47772,
+      0.916821224094831
+     ],
+     [
+      53080,
+      0.9222240141924039
+     ],
+     [
+      58388,
+      0.9296830900733811
+     ],
+     [
+      63696,
+      0.9330699137166357
+     ],
+     [
+      69004,
+      0.9374647205870494
+     ],
+     [
+      74312,
+      0.9404483509394403
+     ],
+     [
+      79620,
+      0.9356906701072494
+     ],
+     [
+      84928,
+      0.943956132569954
+     ],
+     [
+      90236,
+      0.9449641157971131
+     ],
+     [
+      95544,
+      0.9458108217079267
+     ],
+     [
+      100852,
+      0.9482299814531087
+     ],
+     [
+      106160,
+      0.9452463511007176
+     ],
+     [
+      111468,
+      0.9478671074913313
+     ],
+     [
+      116776,
+      0.9504072252237723
+     ],
+     [
+      122084,
+      0.9500846705910814
+     ],
+     [
+      127392,
+      0.9526247883235223
+     ],
+     [
+      132700,
+      0.9501249899201677
+     ],
+     [
+      138008,
+      0.9526651076526087
+     ],
+     [
+      143316,
+      0.9528667042980404
+     ],
+     [
+      148624,
+      0.9545601161196677
+     ],
+     [
+      153932,
+      0.9517377630836222
+     ],
+     [
+      159240,
+      0.9534311749052495
+     ],
+     [
+      164548,
+      0.9548020320941859
+     ],
+     [
+      169856,
+      0.9549633094105314
+     ],
+     [
+      175164,
+      0.9540359648415451
+     ],
+     [
+      180472,
+      0.9532698975889041
+     ],
+     [
+      185780,
+      0.9529473429562132
+     ],
+     [
+      191088,
+      0.9533102169179904
+     ],
+     [
+      196396,
+      0.9541569228288042
+     ],
+     [
+      201704,
+      0.9551245867268768
+     ],
+     [
+      207012,
+      0.9520603177163132
+     ],
+     [
+      212320,
+      0.9528667042980404
+     ],
+     [
+      217628,
+      0.9563744859285541
+     ],
+     [
+      222936,
+      0.9564551245867269
+     ],
+     [
+      228244,
+      0.9553261833723087
+     ],
+     [
+      233552,
+      0.9556890573340859
+     ],
+     [
+      238860,
+      0.9543988388033223
+     ],
+     [
+      244168,
+      0.9570599145230223
+     ],
+     [
+      249476,
+      0.957906620433836
+     ],
+     [
+      254784,
+      0.9577453431174905
+     ],
+     [
+      260092,
+      0.9586726876864768
+     ],
+     [
+      265400,
+      0.956576082573986
+     ],
+     [
+      270708,
+      0.9590355616482542
+     ],
+     [
+      276016,
+      0.9565357632448996
+     ],
+     [
+      281324,
+      0.957906620433836
+     ],
+     [
+      286632,
+      0.9585114103701314
+     ],
+     [
+      291940,
+      0.9583098137246996
+     ],
+     [
+      297248,
+      0.9604870574953632
+     ],
+     [
+      2074,
+      0.9102563858032227
+     ],
+     [
+      4148,
+      0.9189931154251099
+     ],
+     [
+      6222,
+      0.9240142107009888
+     ],
+     [
+      8296,
+      0.926826000213623
+     ],
+     [
+      10370,
+      0.9309098124504089
+     ],
+     [
+      12444,
+      0.932817816734314
+     ],
+     [
+      14518,
+      0.9330521821975708
+     ],
+     [
+      16592,
+      0.9343911409378052
+     ],
+     [
+      18666,
+      0.936600387096405
+     ],
+     [
+      20740,
+      0.9388766288757324
+     ],
+     [
+      22814,
+      0.9376715421676636
+     ],
+     [
+      24888,
+      0.9402825236320496
+     ],
+     [
+      26962,
+      0.9395795464515686
+     ],
+     [
+      29036,
+      0.9404163956642151
+     ],
+     [
+      31110,
+      0.9421235918998718
+     ],
+     [
+      33184,
+      0.9420900940895081
+     ],
+     [
+      35258,
+      0.9418222904205322
+     ],
+     [
+      37332,
+      0.9395795464515686
+     ],
+     [
+      39406,
+      0.9425252676010132
+     ],
+     [
+      41480,
+      0.942592203617096
+     ],
+     [
+      43554,
+      0.9419227242469788
+     ],
+     [
+      45628,
+      0.9421905279159546
+     ],
+     [
+      47702,
+      0.9421905279159546
+     ],
+     [
+      49776,
+      0.9451696872711182
+     ],
+     [
+      51850,
+      0.9451696872711182
+     ],
+     [
+      53924,
+      0.9467430114746094
+     ],
+     [
+      55998,
+      0.9465086460113525
+     ],
+     [
+      58072,
+      0.9457722306251526
+     ],
+     [
+      60146,
+      0.9470107555389404
+     ],
+     [
+      62220,
+      0.9469103813171387
+     ],
+     [
+      64294,
+      0.9460400342941284
+     ],
+     [
+      66368,
+      0.9459730982780457
+     ],
+     [
+      68442,
+      0.945671796798706
+     ],
+     [
+      70516,
+      0.9452031850814819
+     ],
+     [
+      72590,
+      0.9462743401527405
+     ],
+     [
+      74664,
+      0.9459061622619629
+     ],
+     [
+      76738,
+      0.9466760158538818
+     ],
+     [
+      78812,
+      0.9477472305297852
+     ],
+     [
+      80886,
+      0.9459061622619629
+     ],
+     [
+      82960,
+      0.9458391666412354
+     ],
+     [
+      85034,
+      0.9476467967033386
+     ],
+     [
+      87108,
+      0.9455044269561768
+     ],
+     [
+      89182,
+      0.9465756416320801
+     ],
+     [
+      91256,
+      0.9476802349090576
+     ],
+     [
+      93330,
+      0.9479480385780334
+     ],
+     [
+      95404,
+      0.9458391666412354
+     ],
+     [
+      97478,
+      0.9472116231918335
+     ],
+     [
+      99552,
+      0.9486844539642334
+     ],
+     [
+      101626,
+      0.9476467967033386
+     ],
+     [
+      103700,
+      0.9486175179481506
+     ],
+     [
+      105774,
+      0.9463412761688232
+     ],
+     [
+      107848,
+      0.9482158422470093
+     ],
+     [
+      109922,
+      0.948249340057373
+     ],
+     [
+      111996,
+      0.9479480385780334
+     ],
+     [
+      114070,
+      0.9489522576332092
+     ],
+     [
+      116144,
+      0.948249340057373
+     ],
+     [
+      118218,
+      0.949956476688385
+     ]
+    ],
+    "classes": 206
+   }
+  }
+ },
+ "files": {
+  "pipeline.json": {
+   "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
+   "bytes": 1928
+  },
+  "recogniser_chars.json": {
+   "sha256": "3587e41d65f55cca1d4f99704f48426f2092e87846c4a447cbb644ac4477d0a9",
+   "bytes": 1290
+  }
+ },
+ "licence": "recogniser CC BY-SA 4.0 (GreekHTR, 9th-12th c. minuscule (NFC)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",
+ "page_height": {
+  "median": 2400,
+  "about": "the height a side's leaf is drawn at for this pack, in px"
+ },
+ "software": {
+  "devanagari-manuscript-ocr": "0.14.1"
+ }
+}
