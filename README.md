@@ -45,8 +45,10 @@ the pack's `page_height`, and the page is turned to the orientation that reads b
 The rows then come from `msocr.reference.run_page`, the same pipeline Manuscribe's JavaScript port copies.
 
 The reading is written to a folder named after the PDF (`book/` for `book.pdf`, beside it): `page-0001.txt`,
-`page-0002.txt`, … for the pages, and `book.txt` with all of them and `===== page N =====` markers. `--out-dir DIR`
-puts them elsewhere, and `--stdout` also prints the combined text.
+`page-0002.txt`, … for the pages, and `book.txt` with all of them and `===== page N =====` markers. Each page file and
+the combined text are written as that page is read, so a long run leaves usable output even if it is interrupted. The
+whole-book XML and JSON are written when every selected page has been read. `--out-dir DIR` puts them elsewhere, and
+`--stdout` also prints the combined text.
 
 | switch | meaning |
 |---|---|
