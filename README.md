@@ -27,6 +27,39 @@ manifest's `fetch` gives the address Manuscribe fetches it from (the makers' own
 which Manuscribe checks as for any file of a pack. `index.json` gives each pack's language and script, and
 `latest_by_script` the newest of each.
 
+## Reading a PDF with a pack
+
+`manuscript_ocr`'s reference pipeline can apply any pack here to a PDF (or a page image) and print its reading:
+
+```
+cd ../manuscript_ocr
+.venv/bin/python -m msocr.pdfpack --pack ../manuscribe-models/packs/pack-20261128b-p2-s1 book.pdf
+```
+
+The pack may be a folder or a name under `packs/` (`--list-packs` lists them). The command reads the pack's
+`manifest.json`: it resolves each `file` and `fetch` (a relative path into a sibling pack, or a URL downloaded to
+`~/.cache/manuscribe-models` and checked against its `sha256`), opens the segmenter and recogniser with ONNX Runtime,
+loads the characters, the language model and the word spacer where the pack has them, and takes the segmenter height
+from the pack's `pipeline.json`. Each PDF page is rendered with pypdfium2, the photographed leaf is found and drawn at
+the pack's `page_height`, and the page is turned to the orientation that reads best (the pages of one PDF may differ).
+The rows then come from `msocr.reference.run_page`, the same pipeline Manuscribe's JavaScript port copies.
+
+| switch | meaning |
+|---|---|
+| `--pages 3-10,14` | pages to read (1-based; default all) |
+| `--layout tripatha` / `panchapatha` | block layout of a commentary manuscript (default linear) |
+| `--rotate 0`, `90`, `180`, `270` | skip auto-orientation and use a known quarter turn counter-clockwise |
+| `--dpi 300` | PDF rasterisation (default 200; the pack's page height is what is read) |
+| `--no-lm`, `--no-spaces` | read with the recogniser alone, or without the pack's word spacer |
+| `--enhance stretch`, `otsu`, `sauvola`, `auto` | contrast help for a faded or tinted photograph |
+| `--json` | pages, blocks, lines, boxes and confidences instead of text |
+| `--out FILE` | write to a file instead of standard output |
+
+It needs `pypdfium2` (or PyMuPDF with `--renderer mupdf`), `onnxruntime`, `numpy` and Pillow; the word spacer also
+needs the `sanskrit_spacer` folder beside `manuscript_ocr`. A pack reads the hands it was trained on: the clean pages
+of those hands read well, while a faded photograph of another hand may read poorly even though the segmenter finds its
+lines.
+
 Licences: the models' weights as LICENSE.md and each pack's manifest say (from 27 November 2026 the segmenter, the
 recogniser and the language model CC BY-NC-SA 4.0, the word spacer CC BY-SA 4.0; earlier packs CC BY-SA 4.0 throughout;
 an adapted model its source's licence); ONNX Runtime Web under MIT (runtime/*/LICENSE).
