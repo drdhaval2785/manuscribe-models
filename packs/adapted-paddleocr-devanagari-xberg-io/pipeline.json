@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "recogniser": {
+    "height": 48,
+    "stride": 4
+  },
+  "segmenter": null,
+  "rows": {
+    "above": 0.9,
+    "below": 0.3,
+    "commentary": {
+      "weights": [
+        -14.26,
+        -23.49,
+        -1.57,
+        0.94,
+        0.69,
+        -1.36,
+        1.12,
+        -0.98
+      ],
+      "bias": 32.59,
+      "features": [
+        "density",
+        "stem",
+        "pen",
+        "gap_in",
+        "gap_out",
+        "position",
+        "filled",
+        "no_hand"
+      ],
+      "clear": 0.9,
+      "some": 0.8
+    }
+  },
+  "cutter": {
+    "smooth": 8.0
+  }
+}

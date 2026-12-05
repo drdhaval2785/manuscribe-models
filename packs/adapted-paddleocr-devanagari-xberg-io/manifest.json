@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "model.onnx",
+      "url": "https://huggingface.co/xberg-io/paddleocr-onnx-models/raw/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/model.onnx",
+      "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
+      "size_bytes": 7935595
+    },
+    {
+      "path": "dict.txt",
+      "url": "https://huggingface.co/xberg-io/paddleocr-onnx-models/raw/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/dict.txt",
+      "sha256": "d38810959dae4d0e16c4bdb6e1b000e645b7a43876f04cca746eac93c2b6c643",
+      "size_bytes": 512
+    }
+  ]
+}
