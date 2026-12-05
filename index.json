@@ -597,7 +597,7 @@
   },
   {
    "id": "adapted-paddleocr-devanagari-xberg-io",
-   "manifest": "packs/adapted-paddleocr-devanagari-xberg-io/manifest_pack.json",
+   "manifest": "packs/adapted-paddleocr-devanagari-xberg-io/manifest.json",
    "created": "2026-12-05T10:49:00",
    "script": "deva-Deva",
    "origin": "adapted",
@@ -607,8 +607,9 @@
     "runtime": "onnxruntime-web-1.31.1",
     "pipeline_version": 6
    },
-   "bytes": 7936107,
+   "bytes": 15487036,
    "models": {
+    "segmenter": "tseg1",
     "recogniser": "PaddleOCR PP-OCRv5 (Devanagari)"
    },
    "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 Devanagari)"

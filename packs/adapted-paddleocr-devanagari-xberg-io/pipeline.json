@@ -4,7 +4,17 @@
     "height": 48,
     "stride": 4
   },
-  "segmenter": null,
+  "segmenter": {
+    "img_h": 640,
+    "pad_to": 16,
+    "norm": 64.0,
+    "threshold": 0.5,
+    "min_piece": 10,
+    "step": 6,
+    "smooth_baseline": 9,
+    "smooth_reach": 15,
+    "simplify": 1.5
+  },
   "rows": {
     "above": 0.9,
     "below": 0.3,

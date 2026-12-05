@@ -11,6 +11,16 @@
     "pipeline_version": 6
   },
   "models": {
+    "segmenter": {
+      "file": "segmenter.onnx",
+      "sha256": "8b2508db346acd49ad07328b5d4f24531863ddee966ca0f2ddb2759acb86e0e5",
+      "bytes": 7548882,
+      "source": "data/tseg/models/tseg1/best.pt",
+      "max_diff_from_pytorch": 9.059906005859375e-06,
+      "licence": "CC BY-NC-SA 4.0",
+      "run": "tseg1",
+      "fetch": "../pack-20261128b-p2-s1/segmenter.onnx"
+    },
     "recogniser": {
       "file": "model.onnx",
       "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
@@ -50,13 +60,17 @@
     }
   },
   "files": {
-    "model.onnx": {
-      "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
-      "bytes": 7935595
-    },
     "dict.txt": {
       "sha256": "d38810959dae4d0e16c4bdb6e1b000e645b7a43876f04cca746eac93c2b6c643",
       "bytes": 512
+    },
+    "pipeline.json": {
+      "sha256": "dea67a2876d34b732ee7f045eb9e115c38a7c9501f50572723ffa1028a7a5e28",
+      "bytes": 772
+    },
+    "recogniser_chars.json": {
+      "sha256": "6116d15de0d64562b1db9c70bd4763347b66fd75ab06ce61a2c594c657dc3725",
+      "bytes": 1275
     }
   },
   "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 Devanagari)",

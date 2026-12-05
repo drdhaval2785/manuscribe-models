@@ -1,16 +1,84 @@
 {
-  "files": [
-    {
-      "path": "model.onnx",
-      "url": "https://huggingface.co/xberg-io/paddleocr-onnx-models/raw/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/model.onnx",
-      "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
-      "size_bytes": 7935595
+  "pack": "adapted-paddleocr-devanagari-xberg-io",
+  "created": "2026-12-05T10:49:00",
+  "origin": "adapted",
+  "script": "deva-Deva",
+  "pipeline_version": 6,
+  "spacer_version": null,
+  "runtime": "ONNX Runtime (Web 1.31.1)",
+  "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+  },
+  "models": {
+    "segmenter": {
+      "file": "segmenter.onnx",
+      "sha256": "8b2508db346acd49ad07328b5d4f24531863ddee966ca0f2ddb2759acb86e0e5",
+      "bytes": 7548882,
+      "source": "data/tseg/models/tseg1/best.pt",
+      "max_diff_from_pytorch": 9.059906005859375e-06,
+      "licence": "CC BY-NC-SA 4.0",
+      "run": "tseg1",
+      "fetch": "../pack-20261128b-p2-s1/segmenter.onnx"
     },
-    {
-      "path": "dict.txt",
-      "url": "https://huggingface.co/xberg-io/paddleocr-onnx-models/raw/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/dict.txt",
-      "sha256": "d38810959dae4d0e16c4bdb6e1b000e645b7a43876f04cca746eac93c2b6c643",
-      "size_bytes": 512
+    "recogniser": {
+      "file": "model.onnx",
+      "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
+      "bytes": 7935595,
+      "classes": 167,
+      "licence": "Apache-2.0",
+      "run": "PaddleOCR PP-OCRv5 (Devanagari)",
+      "prepare": {
+        "height": 48,
+        "channels": "BGR",
+        "scale": "pm1",
+        "stride": 8,
+        "min_width": 320,
+        "fill": 0
+      },
+      "decode": {
+        "kind": "ctc",
+        "layout": "NTC",
+        "blank": 0,
+        "normal": "NFC",
+        "probs": true
+      },
+      "source": {
+        "name": "PaddleOCR PP-OCRv5 (Devanagari)",
+        "homepage": "https://huggingface.co/xberg-io/paddleocr-onnx-models",
+        "url": "https://huggingface.co/xberg-io/paddleocr-onnx-models/resolve/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/model.onnx",
+        "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
+        "licence": "Apache-2.0",
+        "credit": "PaddlePaddle (Baidu), PaddleOCR's PP-OCRv5 Devanagari recogniser, designed for printed text and photographs; manuscripts it never learned",
+        "format": "ONNX",
+        "converted": "none: the makers' ONNX file, fetched from them"
+      },
+      "card": {
+        "classes": 167
+      },
+      "fetch": "https://huggingface.co/xberg-io/paddleocr-onnx-models/resolve/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/model.onnx"
     }
-  ]
+  },
+  "files": {
+    "dict.txt": {
+      "sha256": "d38810959dae4d0e16c4bdb6e1b000e645b7a43876f04cca746eac93c2b6c643",
+      "bytes": 512
+    },
+    "pipeline.json": {
+      "sha256": "dea67a2876d34b732ee7f045eb9e115c38a7c9501f50572723ffa1028a7a5e28",
+      "bytes": 772
+    },
+    "recogniser_chars.json": {
+      "sha256": "6116d15de0d64562b1db9c70bd4763347b66fd75ab06ce61a2c594c657dc3725",
+      "bytes": 1275
+    }
+  },
+  "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 Devanagari)",
+  "page_height": {
+    "median": 2400,
+    "about": "the height a side's leaf is drawn at for this pack, in px"
+  },
+  "software": {
+    "devanagari-manuscript-ocr": "0.14.1"
+  }
 }
