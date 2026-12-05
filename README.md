@@ -29,7 +29,7 @@ which Manuscribe checks as for any file of a pack. `index.json` gives each pack'
 
 ## Reading a PDF with a pack
 
-`manuscript_ocr`'s reference pipeline can apply any pack here to a PDF (or a page image) and print its reading:
+`manuscript_ocr`'s reference pipeline can apply any pack here to a PDF (or a page image) and write its reading:
 
 ```
 cd ../manuscript_ocr
@@ -44,16 +44,22 @@ from the pack's `pipeline.json`. Each PDF page is rendered with pypdfium2, the p
 the pack's `page_height`, and the page is turned to the orientation that reads best (the pages of one PDF may differ).
 The rows then come from `msocr.reference.run_page`, the same pipeline Manuscribe's JavaScript port copies.
 
+The reading is written to a folder named after the PDF (`book/` for `book.pdf`, beside it): `page-0001.txt`,
+`page-0002.txt`, … for the pages, and `book.txt` with all of them and `===== page N =====` markers. `--out-dir DIR`
+puts them elsewhere, and `--stdout` also prints the combined text.
+
 | switch | meaning |
 |---|---|
 | `--pages 3-10,14` | pages to read (1-based; default all) |
 | `--layout tripatha` / `panchapatha` | block layout of a commentary manuscript (default linear) |
+| `--xml` | also write `<stem>.xml`, a Manuscribe-style TEI (`<pb>` per page, `<lb>` per line, commentary `<cb>` blocks) |
+| `--json` | also write `<stem>.json` with pages, blocks, lines, baselines and confidences |
+| `--out-dir DIR` | write the page, text, XML and JSON files here |
+| `--stdout` | also print the combined text |
 | `--rotate 0`, `90`, `180`, `270` | skip auto-orientation and use a known quarter turn counter-clockwise |
 | `--dpi 300` | PDF rasterisation (default 200; the pack's page height is what is read) |
 | `--no-lm`, `--no-spaces` | read with the recogniser alone, or without the pack's word spacer |
 | `--enhance stretch`, `otsu`, `sauvola`, `auto` | contrast help for a faded or tinted photograph |
-| `--json` | pages, blocks, lines, boxes and confidences instead of text |
-| `--out FILE` | write to a file instead of standard output |
 
 It needs `pypdfium2` (or PyMuPDF with `--renderer mupdf`), `onnxruntime`, `numpy` and Pillow; the word spacer also
 needs the `sanskrit_spacer` folder beside `manuscript_ocr`. A pack reads the hands it was trained on: the clean pages
