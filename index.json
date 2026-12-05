@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T10:49:00",
+ "updated": "2026-12-05T17:17:23",
  "software": {
   "devanagari-manuscript-ocr": "0.14.2",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -8,7 +8,6 @@
  "latest": "pack-20261128b-p2-s1",
  "latest_by_script": {
   "sa-Deva": "pack-20261128b-p2-s1",
-  "deva-Deva": "adapted-paddleocr-devanagari-xberg-io",
   "la-Latn": "adapted-catmus-medieval-1.6.0-latn1",
   "ja-Jpan": "adapted-ndl-kotenseki-lite-1.4.3",
   "lzh-Hant": "adapted-chat-0",
@@ -29,7 +28,8 @@
   "ta-Taml": "adapted-paddle-ppocrv5-ta",
   "te-Telu": "adapted-paddle-ppocrv5-te",
   "th-Thai": "adapted-paddle-ppocrv5-th",
-  "kn-Knda": "adapted-easyocr-kannada-g2"
+  "kn-Knda": "adapted-easyocr-kannada-g2",
+  "deva-Deva": "adapted-paddleocr-devanagari-official"
  },
  "packs": [
   {
@@ -612,7 +612,26 @@
     "segmenter": "tseg1",
     "recogniser": "PaddleOCR PP-OCRv5 (Devanagari)"
    },
-   "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 Devanagari)"
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "adapted-paddleocr-devanagari-official",
+   "manifest": "packs/adapted-paddleocr-devanagari-official/manifest.json",
+   "created": "2026-12-05T16:48:42",
+   "script": "deva-Deva",
+   "origin": "adapted",
+   "pipeline_version": 6,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 6
+   },
+   "bytes": 15494367,
+   "models": {
+    "segmenter": "tseg1",
+    "recogniser": "PaddleOCR PP-OCRv5 (Devanagari, official)"
+   },
+   "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
   }
  ],
  "runtimes": {
