@@ -24,8 +24,8 @@
     "recogniser": {
       "file": "model.onnx",
       "sha256": "43df175fa3c877fbf7bcc4e5bd1e203e24ec450cd3ea96c9e802c86e39a4d4cf",
-      "bytes": 7935595,
-      "classes": 167,
+      "bytes": 8980224,
+      "classes": 169,
       "licence": "Apache-2.0",
       "run": "PaddleOCR PP-OCRv5 (Devanagari)",
       "prepare": {
@@ -54,7 +54,7 @@
         "converted": "none: the makers' ONNX file, fetched from them"
       },
       "card": {
-        "classes": 167
+        "classes": 169
       },
       "fetch": "https://huggingface.co/xberg-io/paddleocr-onnx-models/resolve/b155dd16dc6bc1bf5e7ceffe443f8abeb6ca33c2/rec/devanagari/model.onnx"
     }
@@ -69,8 +69,8 @@
       "bytes": 772
     },
     "recogniser_chars.json": {
-      "sha256": "6116d15de0d64562b1db9c70bd4763347b66fd75ab06ce61a2c594c657dc3725",
-      "bytes": 1275
+      "sha256": "934ca2606833061fb3d8b67ab5c97f43a5a39c93cc107b1742edfb4ff1423fb6",
+      "bytes": 1280
     }
   },
   "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 Devanagari)",

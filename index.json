@@ -607,7 +607,7 @@
     "runtime": "onnxruntime-web-1.31.1",
     "pipeline_version": 6
    },
-   "bytes": 15487036,
+   "bytes": 16531670,
    "models": {
     "segmenter": "tseg1",
     "recogniser": "PaddleOCR PP-OCRv5 (Devanagari)"
