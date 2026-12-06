@@ -1,0 +1,1629 @@
+{
+ "pack": "pack-20261206-print-p2",
+ "created": "2026-12-06T22:12:15",
+ "pipeline_version": 2,
+ "variant": "printed-book",
+ "script": "sa-Deva",
+ "page_height": {
+  "min": 1684,
+  "p10": 1712,
+  "median": 1920,
+  "p90": 1934,
+  "max": 2000,
+  "pages": 181
+ },
+ "about": "Printed Devanagari line recogniser and page line segmenter, trained on printed pages: segmenter.onnx finds the lines on a page, recogniser.onnx reads each cut line, and the language model helps it unless a greedy reading is wanted. No word spacer: the recogniser predicts word spaces itself.",
+ "runtime": "ONNX Runtime; opset 17",
+ "models": {
+  "segmenter": {
+   "file": "segmenter.onnx",
+   "source": "data/printed_seg/models/printseg1/best.pt",
+   "run": "printseg1",
+   "pass": 26,
+   "val_baseline_f1": 0.9886001670139268,
+   "val_line_f1": 0.9600266252649404,
+   "height": 960,
+   "max_diff_from_pytorch": 2.86102294921875e-06,
+   "order": "xycut",
+   "input": {
+    "name": "x",
+    "dtype": "float32",
+    "shape": [
+     1,
+     1,
+     960,
+     "w"
+    ],
+    "meaning": "the page in grey, ink high (1 - grey/255), scaled to height 960 with the resize of pipeline.json, padded with 0 to a width that is a multiple of 16"
+   },
+   "output": {
+    "name": "y",
+    "dtype": "float32",
+    "shape": [
+     1,
+     3,
+     960,
+     "w"
+    ],
+    "meaning": "channel 0: baseline logit; 1 and 2: distance up and down from the baseline, divided by 64.0"
+   },
+   "sha256": "1af7828b2526115f280d770b69bd5f81b6ff0727bb5a1f7f87e846f90d7f2e8c",
+   "bytes": 7548882,
+   "licence": "CC BY-NC-SA 4.0"
+  },
+  "recogniser": {
+   "file": "recogniser.onnx",
+   "source": "data/printed_ocr/models/printed1/best.pt",
+   "max_diff_from_pytorch": 1.1444091796875e-05,
+   "pass": 12,
+   "val_cer": 7.711617632292399,
+   "val_ger": 10.57607739665787,
+   "chars": "recogniser_chars.json",
+   "classes": 101,
+   "word_spaces": "kept in the training text and in the alphabet (one space class); the recogniser predicts word spaces itself",
+   "input": {
+    "name": "x",
+    "dtype": "float32",
+    "shape": [
+     1,
+     1,
+     48,
+     "w"
+    ],
+    "meaning": "a line image in grey, ink high (1 - grey/255), scaled to height 48 (width at least 8), as msocr.reference.recogniser_input does"
+   },
+   "output": {
+    "name": "y",
+    "dtype": "float32",
+    "shape": [
+     1,
+     "t",
+     101
+    ],
+    "meaning": "logits per column (one for every 4 input columns); class 0 is the CTC blank, class k + 1 is chars[k]"
+   },
+   "sha256": "fe24dae01570aa007ac1e955c88b53bc8561c3ea62222a76acf820438e4bb94e",
+   "bytes": 8005897,
+   "licence": "CC BY-NC-SA 4.0"
+  }
+ },
+ "lm": {
+  "source": "data/lm/20261128b",
+  "built": "2026-11-28T13:19:40",
+  "order": 6,
+  "components": [
+   {
+    "name": "lexica",
+    "file": "lexica.bin.gz",
+    "weight": 0.7,
+    "order": 6,
+    "pruned_below": 3,
+    "entries": 2072531,
+    "lines": 790200,
+    "letters": 16059845,
+    "bytes": 10306349,
+    "raw_bytes": 20323534,
+    "folder": "/Users/Shared/drdhaval2785/sanskrit-lexica-for-annotation",
+    "files": 115,
+    "sha256": "52dea066e9967ae6cdd6958dbfa36ab29e29215a74b8989514220f1d97c74bb8",
+    "licence": "CC BY-NC-SA 4.0"
+   },
+   {
+    "name": "own",
+    "file": "own.bin.gz",
+    "weight": 0.3,
+    "order": 6,
+    "pruned_below": 1,
+    "entries": 2359148,
+    "lines": 38651,
+    "letters": 2724001,
+    "bytes": 11623409,
+    "raw_bytes": 24583151,
+    "sources": [
+     {
+      "manuscript": "LDII_1806",
+      "kind": "corrected",
+      "lines": 68
+     },
+     {
+      "manuscript": "LDII_19634",
+      "kind": "corrected",
+      "lines": 697
+     },
+     {
+      "manuscript": "LDII_4278",
+      "kind": "corrected",
+      "lines": 44
+     },
+     {
+      "manuscript": "LDII_45364",
+      "kind": "corrected",
+      "lines": 60
+     },
+     {
+      "manuscript": "LDII_6487",
+      "kind": "corrected",
+      "lines": 60
+     },
+     {
+      "manuscript": "LDII_80136",
+      "kind": "corrected",
+      "lines": 72
+     },
+     {
+      "manuscript": "LDII_82320",
+      "kind": "corrected",
+      "lines": 60
+     },
+     {
+      "manuscript": "LDII_82668",
+      "kind": "corrected",
+      "lines": 104
+     },
+     {
+      "manuscript": "LDII_85885",
+      "kind": "transcribed",
+      "lines": 4509
+     },
+     {
+      "manuscript": "LDII_9851",
+      "kind": "corrected",
+      "lines": 52
+     },
+     {
+      "manuscript": "RTJ_1065",
+      "kind": "transcribed",
+      "lines": 98
+     },
+     {
+      "manuscript": "RTJ_1127",
+      "kind": "transcribed",
+      "lines": 710
+     },
+     {
+      "manuscript": "RTJ_1307",
+      "kind": "transcribed",
+      "lines": 115
+     },
+     {
+      "manuscript": "RTJ_1309",
+      "kind": "transcribed",
+      "lines": 157
+     },
+     {
+      "manuscript": "RTJ_1406",
+      "kind": "transcribed",
+      "lines": 340
+     },
+     {
+      "manuscript": "RTJ_1633",
+      "kind": "transcribed",
+      "lines": 2478
+     },
+     {
+      "manuscript": "RTJ_4078",
+      "kind": "transcribed",
+      "lines": 300
+     },
+     {
+      "manuscript": "RTJ_4387",
+      "kind": "transcribed",
+      "lines": 1792
+     },
+     {
+      "manuscript": "RTJ_4740",
+      "kind": "transcribed",
+      "lines": 1227
+     },
+     {
+      "manuscript": "RTJ_4818",
+      "kind": "transcribed",
+      "lines": 1114
+     },
+     {
+      "manuscript": "RTJ_4826",
+      "kind": "transcribed",
+      "lines": 1058
+     },
+     {
+      "manuscript": "RTJ_4853",
+      "kind": "transcribed",
+      "lines": 1230
+     },
+     {
+      "manuscript": "RTJ_4858",
+      "kind": "transcribed",
+      "lines": 82
+     },
+     {
+      "manuscript": "RTJ_4894",
+      "kind": "transcribed",
+      "lines": 372
+     },
+     {
+      "manuscript": "RTJ_4913",
+      "kind": "transcribed",
+      "lines": 159
+     },
+     {
+      "manuscript": "RTJ_4914",
+      "kind": "transcribed",
+      "lines": 7403
+     },
+     {
+      "manuscript": "RTJ_4930",
+      "kind": "transcribed",
+      "lines": 1336
+     },
+     {
+      "manuscript": "RTJ_4966",
+      "kind": "transcribed",
+      "lines": 825
+     },
+     {
+      "manuscript": "RTJ_4972",
+      "kind": "transcribed",
+      "lines": 2110
+     },
+     {
+      "manuscript": "RTJ_5294",
+      "kind": "transcribed",
+      "lines": 736
+     },
+     {
+      "manuscript": "RTJ_5295",
+      "kind": "transcribed",
+      "lines": 226
+     },
+     {
+      "manuscript": "RTJ_5520",
+      "kind": "transcribed",
+      "lines": 5956
+     },
+     {
+      "manuscript": "RTJ_5605",
+      "kind": "transcribed",
+      "lines": 951
+     },
+     {
+      "manuscript": "RTJ_5753",
+      "kind": "transcribed",
+      "lines": 252
+     },
+     {
+      "manuscript": "RTJ_6025",
+      "kind": "transcribed",
+      "lines": 922
+     },
+     {
+      "manuscript": "UPSS_1322",
+      "kind": "transcribed",
+      "lines": 924
+     },
+     {
+      "manuscript": "UPSS_2042",
+      "kind": "transcribed",
+      "lines": 52
+     }
+    ],
+    "sha256": "339a9b9183b3af5d28f8a48c23e28d594368df6a7f0a22a833f1ad5b8941036e",
+    "licence": "CC BY-NC-SA 4.0"
+   }
+  ],
+  "decoding": {
+   "alpha": 0.2,
+   "beta": 0.75,
+   "beam": 16,
+   "prune": -7.0,
+   "boundary_repeat": 0.5
+  },
+  "tuning": {
+   "source": "data/printed_ocr/models/printed1/lm_tuning.json",
+   "split": "val",
+   "lines": 585,
+   "weights_fixed": {
+    "lexica": 0.7,
+    "own": 0.3
+   },
+   "default": {
+    "alpha": 0.4,
+    "beta": 1.0,
+    "beam": 16,
+    "prune": -7.0,
+    "boundary_repeat": 0.5
+   },
+   "best": {
+    "alpha": 0.2,
+    "beta": 0.75,
+    "cer": 7.443853131171135,
+    "ger": 9.623277631193199
+   },
+   "test": {
+    "alpha": 0.2,
+    "beta": 0.75,
+    "cer": 6.712197204140433,
+    "ger": 8.755045017075442
+   }
+  },
+  "meaning": "character 6-grams over the Devanagari letters (daṇḍas, digits, marks and spaces one boundary symbol), mixed by weight; a line is read by pipeline.json's prefix beam search (msocr/lm.py, Manuscribe's recoglm.js)"
+ },
+ "training": {
+  "data": "data/printed_ocr",
+  "sources": {
+   "ABCH_commentary": "/Users/Shared/drdhaval2785/test_devanagari_ocr/results/surya/ABCH_commentary/abch_ctc",
+   "Mahabhashya": "/Users/Shared/drdhaval2785/test_devanagari_ocr/results/surya/Mahabhashya/mahabhashya_ctc"
+  },
+  "kept": 5558,
+  "pages": 146,
+  "characters": 286628,
+  "rejected": {
+   "text under 60 bytes": 1287,
+   "foreign character": 53,
+   "word starts with ग्र": 781
+  },
+  "policy": {
+   "text_size": ">= 60 bytes in the .txt (the image is not measured)",
+   "characters": "Devanagari (U+0900-097F, Devanagari Extended, Vedic Extensions), space, or Unicode punctuation",
+   "gra": "no word starts with ग्र, at the start, after a space, or after punctuation",
+   "spaces": "kept; runs of whitespace become one space",
+   "split": "by page, about 80/10/10 of each source's lines"
+  },
+  "splits": {
+   "train": {
+    "lines": 4418,
+    "pages": 116,
+    "characters": 228638,
+    "sources": {
+     "ABCH_commentary": 3088,
+     "Mahabhashya": 1330
+    },
+    "pages_by_source": {
+     "ABCH_commentary": 52,
+     "Mahabhashya": 64
+    }
+   },
+   "val": {
+    "lines": 585,
+    "pages": 15,
+    "characters": 29877,
+    "sources": {
+     "ABCH_commentary": 417,
+     "Mahabhashya": 168
+    },
+    "pages_by_source": {
+     "ABCH_commentary": 7,
+     "Mahabhashya": 8
+    }
+   },
+   "test": {
+    "lines": 555,
+    "pages": 15,
+    "characters": 28113,
+    "sources": {
+     "ABCH_commentary": 390,
+     "Mahabhashya": 165
+    },
+    "pages_by_source": {
+     "ABCH_commentary": 7,
+     "Mahabhashya": 8
+    }
+   }
+  },
+  "scores": {
+   "run": "printed1",
+   "pass": 12,
+   "val_cer": 7.711617632292399,
+   "val_ger": 10.57607739665787,
+   "greedy": {
+    "val": {
+     "cer": 7.738394082404525,
+     "ger": 10.656698915274113,
+     "per_source": {
+      "ABCH_commentary": {
+       "lines": 417,
+       "cer": 4.17708721332411,
+       "ger": 6.269095847006903,
+       "lm_cer": 3.847177140424626,
+       "lm_ger": 5.261966730790992
+      },
+      "Mahabhashya": {
+       "lines": 168,
+       "cer": 13.77661494045471,
+       "ger": 18.722696068233827,
+       "lm_cer": 13.884879105016239,
+       "lm_ger": 18.057000208029958
+      }
+     }
+    },
+    "test": {
+     "cer": 7.131931846476719,
+     "ger": 9.903756597330021,
+     "per_source": {
+      "ABCH_commentary": {
+       "lines": 390,
+       "cer": 4.764695540057434,
+       "ger": 7.172736220472441,
+       "lm_cer": 4.30756607864971,
+       "lm_ger": 5.9547244094488185
+      },
+      "Mahabhashya": {
+       "lines": 165,
+       "cer": 10.787330316742082,
+       "ger": 14.571068124474348,
+       "lm_cer": 10.669683257918551,
+       "lm_ger": 13.730025231286795
+      }
+     }
+    }
+   },
+   "lm": {
+    "folder": "data/lm/20261128b",
+    "parts": [
+     {
+      "name": "lexica",
+      "weight": 0.7
+     },
+     {
+      "name": "own",
+      "weight": 0.3
+     }
+    ],
+    "val": {
+     "cer": 7.571041269203735,
+     "ger": 9.769862210495456,
+     "per_source": {
+      "ABCH_commentary": {
+       "lines": 417,
+       "cer": 4.17708721332411,
+       "ger": 6.269095847006903,
+       "lm_cer": 3.847177140424626,
+       "lm_ger": 5.261966730790992
+      },
+      "Mahabhashya": {
+       "lines": 168,
+       "cer": 13.77661494045471,
+       "ger": 18.722696068233827,
+       "lm_cer": 13.884879105016239,
+       "lm_ger": 18.057000208029958
+      }
+     },
+     "per_page": {
+      "ABCH_commentary/page_0038": {
+       "lines": 60,
+       "cer": 4.748097136643712,
+       "ger": 7.864302235929067,
+       "lm_cer": 4.530627038782168,
+       "lm_ger": 6.861989205859676
+      },
+      "ABCH_commentary/page_0043": {
+       "lines": 71,
+       "cer": 3.154382772217167,
+       "ger": 4.557124518613607,
+       "lm_cer": 2.820746132848044,
+       "lm_ger": 3.7227214377406934
+      },
+      "ABCH_commentary/page_0055": {
+       "lines": 69,
+       "cer": 3.7712519319938176,
+       "ger": 5.439056356487549,
+       "lm_cer": 3.678516228748068,
+       "lm_ger": 4.718217562254259
+      },
+      "ABCH_commentary/page_0064": {
+       "lines": 48,
+       "cer": 6.9611137782045125,
+       "ger": 10.816542948038176,
+       "lm_cer": 5.85693710993759,
+       "lm_ger": 8.907741251325557
+      },
+      "ABCH_commentary/page_0075": {
+       "lines": 50,
+       "cer": 1.9337016574585635,
+       "ger": 3.6097560975609757,
+       "lm_cer": 1.6574585635359116,
+       "lm_ger": 2.8292682926829267
+      },
+      "ABCH_commentary/page_0082": {
+       "lines": 62,
+       "cer": 6.889050036258158,
+       "ger": 9.44700460829493,
+       "lm_cer": 6.562726613488035,
+       "lm_ger": 7.8341013824884795
+      },
+      "ABCH_commentary/page_0090": {
+       "lines": 57,
+       "cer": 2.0490156689433507,
+       "ger": 3.0354131534569984,
+       "lm_cer": 1.8883085576536762,
+       "lm_ger": 2.6138279932546373
+      },
+      "Mahabhashya/page_0023": {
+       "lines": 18,
+       "cer": 3.0303030303030303,
+       "ger": 3.9603960396039604,
+       "lm_cer": 2.9411764705882355,
+       "lm_ger": 3.366336633663366
+      },
+      "Mahabhashya/page_0025": {
+       "lines": 26,
+       "cer": 4.642638973732438,
+       "ger": 8.844507845934379,
+       "lm_cer": 4.581551618814905,
+       "lm_ger": 7.560627674750356
+      },
+      "Mahabhashya/page_0028": {
+       "lines": 23,
+       "cer": 4.340376927470017,
+       "ger": 7.1904127829560585,
+       "lm_cer": 4.283266704740148,
+       "lm_ger": 6.657789613848203
+      },
+      "Mahabhashya/page_0030": {
+       "lines": 23,
+       "cer": 4.127725856697819,
+       "ger": 7.208872458410351,
+       "lm_cer": 3.7383177570093458,
+       "lm_ger": 5.914972273567468
+      },
+      "Mahabhashya/page_0040": {
+       "lines": 23,
+       "cer": 56.76767676767677,
+       "ger": 70.78916372202592,
+       "lm_cer": 58.18181818181818,
+       "lm_ger": 70.90694935217904
+      },
+      "Mahabhashya/page_0057": {
+       "lines": 20,
+       "cer": 4.53074433656958,
+       "ger": 8.365019011406844,
+       "lm_cer": 4.12621359223301,
+       "lm_ger": 7.224334600760456
+      },
+      "Mahabhashya/page_0088": {
+       "lines": 16,
+       "cer": 5.2631578947368425,
+       "ger": 7.674418604651163,
+       "lm_cer": 4.747162022703819,
+       "lm_ger": 6.511627906976744
+      },
+      "Mahabhashya/page_0091": {
+       "lines": 19,
+       "cer": 5.158371040723982,
+       "ger": 9.325396825396826,
+       "lm_cer": 5.339366515837104,
+       "lm_ger": 9.523809523809524
+      }
+     }
+    },
+    "test": {
+     "cer": 6.8082381816241595,
+     "ger": 8.824899099658492,
+     "per_source": {
+      "ABCH_commentary": {
+       "lines": 390,
+       "cer": 4.764695540057434,
+       "ger": 7.172736220472441,
+       "lm_cer": 4.30756607864971,
+       "lm_ger": 5.9547244094488185
+      },
+      "Mahabhashya": {
+       "lines": 165,
+       "cer": 10.787330316742082,
+       "ger": 14.571068124474348,
+       "lm_cer": 10.669683257918551,
+       "lm_ger": 13.730025231286795
+      }
+     },
+     "per_page": {
+      "ABCH_commentary/page_0036": {
+       "lines": 61,
+       "cer": 4.628042509427494,
+       "ger": 7.084870848708487,
+       "lm_cer": 4.250942749400068,
+       "lm_ger": 5.977859778597786
+      },
+      "ABCH_commentary/page_0057": {
+       "lines": 67,
+       "cer": 2.1253985122210413,
+       "ger": 3.6242603550295858,
+       "lm_cer": 2.0899752036840242,
+       "lm_ger": 3.106508875739645
+      },
+      "ABCH_commentary/page_0069": {
+       "lines": 47,
+       "cer": 6.409638554216867,
+       "ger": 8.820403825717323,
+       "lm_cer": 6.120481927710843,
+       "lm_ger": 7.438894792773645
+      },
+      "ABCH_commentary/page_0076": {
+       "lines": 54,
+       "cer": 4.802955665024631,
+       "ger": 8.347978910369068,
+       "lm_cer": 4.392446633825944,
+       "lm_ger": 6.590509666080844
+      },
+      "ABCH_commentary/page_0088": {
+       "lines": 67,
+       "cer": 5.882352941176471,
+       "ger": 8.309859154929578,
+       "lm_cer": 5.2521008403361344,
+       "lm_ger": 7.112676056338028
+      },
+      "ABCH_commentary/page_0098": {
+       "lines": 46,
+       "cer": 7.482305358948433,
+       "ger": 10.69182389937107,
+       "lm_cer": 6.47118301314459,
+       "lm_ger": 8.90985324947589
+      },
+      "ABCH_commentary/page_0099": {
+       "lines": 48,
+       "cer": 2.62891809908999,
+       "ger": 4.132231404958677,
+       "lm_cer": 2.0222446916076846,
+       "lm_ger": 3.0991735537190084
+      },
+      "Mahabhashya/page_0016": {
+       "lines": 21,
+       "cer": 2.9902642559109873,
+       "ger": 3.9001560062402496,
+       "lm_cer": 2.7816411682892905,
+       "lm_ger": 3.43213728549142
+      },
+      "Mahabhashya/page_0018": {
+       "lines": 22,
+       "cer": 3.7177063642092,
+       "ger": 8.814589665653495,
+       "lm_cer": 2.835538752362949,
+       "lm_ger": 5.167173252279635
+      },
+      "Mahabhashya/page_0033": {
+       "lines": 25,
+       "cer": 7.367072389493914,
+       "ger": 10.349854227405247,
+       "lm_cer": 7.431133888532992,
+       "lm_ger": 10.787172011661808
+      },
+      "Mahabhashya/page_0054": {
+       "lines": 21,
+       "cer": 9.245562130177515,
+       "ger": 13.217391304347826,
+       "lm_cer": 8.875739644970414,
+       "lm_ger": 11.826086956521738
+      },
+      "Mahabhashya/page_0055": {
+       "lines": 16,
+       "cer": 15.097856477166822,
+       "ger": 18.776371308016877,
+       "lm_cer": 15.191053122087604,
+       "lm_ger": 18.776371308016877
+      },
+      "Mahabhashya/page_0070": {
+       "lines": 21,
+       "cer": 26.77496991576414,
+       "ger": 34.472934472934476,
+       "lm_cer": 27.79783393501805,
+       "lm_ger": 34.472934472934476
+      },
+      "Mahabhashya/page_0076": {
+       "lines": 20,
+       "cer": 14.285714285714286,
+       "ger": 17.877094972067038,
+       "lm_cer": 13.657770800627944,
+       "lm_ger": 16.75977653631285
+      },
+      "Mahabhashya/page_0078": {
+       "lines": 19,
+       "cer": 5.530371713508613,
+       "ger": 7.453416149068323,
+       "lm_cer": 5.349048050770626,
+       "lm_ger": 7.0393374741200825
+      }
+     }
+    }
+   },
+   "alphabet": [
+    " ",
+    "!",
+    "\"",
+    "'",
+    "(",
+    ")",
+    "*",
+    ",",
+    "-",
+    ".",
+    ":",
+    ";",
+    "?",
+    "[",
+    "]",
+    "·",
+    "ऀ",
+    "ँ",
+    "ं",
+    "ः",
+    "अ",
+    "आ",
+    "इ",
+    "ई",
+    "उ",
+    "ऊ",
+    "ऋ",
+    "ए",
+    "ऐ",
+    "ओ",
+    "औ",
+    "क",
+    "ख",
+    "ग",
+    "घ",
+    "ङ",
+    "च",
+    "छ",
+    "ज",
+    "झ",
+    "ञ",
+    "ट",
+    "ठ",
+    "ड",
+    "ढ",
+    "ण",
+    "त",
+    "थ",
+    "द",
+    "ध",
+    "न",
+    "प",
+    "फ",
+    "ब",
+    "भ",
+    "म",
+    "य",
+    "र",
+    "ल",
+    "ळ",
+    "व",
+    "श",
+    "ष",
+    "स",
+    "ह",
+    "़",
+    "ऽ",
+    "ा",
+    "ि",
+    "ी",
+    "ु",
+    "ू",
+    "ृ",
+    "ॄ",
+    "े",
+    "ै",
+    "ो",
+    "ौ",
+    "्",
+    "ॠ",
+    "ॡ",
+    "।",
+    "॥",
+    "०",
+    "१",
+    "२",
+    "३",
+    "४",
+    "५",
+    "६",
+    "७",
+    "८",
+    "९",
+    "–",
+    "—",
+    "‘",
+    "’",
+    "“",
+    "”",
+    "•"
+   ],
+   "classes": 101,
+   "data": "data/printed_ocr",
+   "training": {
+    "train": {
+     "lines": 4418,
+     "pages": 73
+    },
+    "val": {
+     "lines": 585,
+     "pages": 15
+    },
+    "test": {
+     "lines": 555,
+     "pages": 14
+    }
+   }
+  },
+  "segmenter": {
+   "data": "data/printed_seg",
+   "dpi": 200,
+   "sources": {
+    "ABCH_commentary": {
+     "pages": 100,
+     "blank": [],
+     "pdf": "/Users/Shared/drdhaval2785/edit_manuscripts/abhidhanachintamani_svopagyavritti.pdf",
+     "surya": "/Users/Shared/drdhaval2785/test_devanagari_ocr/results/surya/ABCH_commentary/abch_ctc",
+     "lines": 5744,
+     "dropped": 0,
+     "lines_per_page": {
+      "min": 13,
+      "median": 70.0,
+      "max": 95
+     },
+     "page_height": {
+      "min": 1920,
+      "p10": 1928,
+      "median": 1934.0,
+      "p90": 1934,
+      "max": 2000,
+      "pages": 100
+     },
+     "page_width": {
+      "min": 1456,
+      "p10": 1456,
+      "median": 1478.0,
+      "p90": 1478,
+      "max": 1534,
+      "pages": 100
+     }
+    },
+    "Mahabhashya": {
+     "pages": 82,
+     "blank": [
+      95
+     ],
+     "pdf": "/Users/dhaval/Downloads/Mahabhashya.pdf",
+     "surya": "/Users/Shared/drdhaval2785/test_devanagari_ocr/results/surya/Mahabhashya/mahabhashya_ctc",
+     "lines": 2909,
+     "dropped": 0,
+     "lines_per_page": {
+      "min": 0,
+      "median": 36.0,
+      "max": 64
+     },
+     "page_height": {
+      "min": 1684,
+      "p10": 1706,
+      "median": 1714.0,
+      "p90": 1719,
+      "max": 1723,
+      "pages": 82
+     },
+     "page_width": {
+      "min": 1052,
+      "p10": 1081,
+      "median": 1103.0,
+      "p90": 1121,
+      "max": 1164,
+      "pages": 82
+     }
+    }
+   },
+   "pages": 181,
+   "blank_pages": [
+    "Mahabhashya/95"
+   ],
+   "lines": 8653,
+   "splits": {
+    "train": {
+     "pages": 145,
+     "sources": {
+      "ABCH_commentary": 80,
+      "Mahabhashya": 65
+     }
+    },
+    "val": {
+     "pages": 18,
+     "sources": {
+      "ABCH_commentary": 10,
+      "Mahabhashya": 8
+     }
+    },
+    "test": {
+     "pages": 18,
+     "sources": {
+      "ABCH_commentary": 10,
+      "Mahabhashya": 8
+     }
+    }
+   },
+   "baseline": "inside each Surya box, the last row with at least 25% of the line's maximum ink, plus 2 px, clamped to 55-92% of the box height",
+   "boundary": "the Surya box rectangle",
+   "scores": {
+    "val": {
+     "pages": 18,
+     "seconds": 2.3755741119384766,
+     "baseline_precision": 0.9803564857241263,
+     "baseline_recall": 0.9974909198199846,
+     "baseline_f1": 0.9886001670139268,
+     "line_precision": 0.9472034658645259,
+     "line_recall": 0.98307201038705,
+     "line_f1": 0.9600266252649404,
+     "predicted": 875,
+     "reference": 843,
+     "by_source": {
+      "ABCH_commentary": {
+       "pages": 10,
+       "baseline_f1": 0.9842615512563333,
+       "line_precision": 0.9106101177294375,
+       "line_recall": 0.9750100991771706,
+       "line_f1": 0.9336886395219481,
+       "predicted": 592,
+       "reference": 560
+      },
+      "Mahabhashya": {
+       "pages": 8,
+       "baseline_f1": 0.9940234367109189,
+       "line_precision": 0.9929451510333863,
+       "line_recall": 0.9931493993993994,
+       "line_f1": 0.9929491074436807,
+       "predicted": 283,
+       "reference": 283
+      }
+     },
+     "per_page": [
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0011",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.8959276018099548,
+       "baseline_recall": 0.9976842917792358,
+       "baseline_f1": 0.9440719061000478,
+       "line_precision": 0.9285714285714286,
+       "line_recall": 0.896551724137931,
+       "line_f1": 0.912280701754386,
+       "matched": 26,
+       "predicted": 28,
+       "reference": 29
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0014",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.891506303915063,
+       "baseline_recall": 0.9897473452947638,
+       "baseline_f1": 0.9380616994248449,
+       "line_precision": 0.5471698113207547,
+       "line_recall": 0.9666666666666667,
+       "line_f1": 0.6987951807228916,
+       "matched": 29,
+       "predicted": 53,
+       "reference": 30
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0015",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9715302491103203,
+       "baseline_recall": 0.9944115713346483,
+       "baseline_f1": 0.982837753965954,
+       "line_precision": 0.6444444444444445,
+       "line_recall": 0.9666666666666667,
+       "line_f1": 0.7733333333333334,
+       "matched": 29,
+       "predicted": 45,
+       "reference": 30
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0017",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9988029686377783,
+       "baseline_recall": 1.0,
+       "baseline_f1": 0.9994011258833393,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 34,
+       "predicted": 34,
+       "reference": 34
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0037",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9962130177514793,
+       "baseline_recall": 0.9992858843132587,
+       "baseline_f1": 0.9977470850804517,
+       "line_precision": 0.9859154929577465,
+       "line_recall": 1.0,
+       "line_f1": 0.9929078014184397,
+       "matched": 70,
+       "predicted": 71,
+       "reference": 70
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0054",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9836409395973155,
+       "baseline_recall": 0.9967003505877501,
+       "baseline_f1": 0.9901275847836198,
+       "line_precision": 1.0,
+       "line_recall": 0.9743589743589743,
+       "line_f1": 0.9870129870129869,
+       "matched": 76,
+       "predicted": 76,
+       "reference": 78
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0073",
+       "size": [
+        1456,
+        1928
+       ],
+       "baseline_precision": 0.9965850882185544,
+       "baseline_recall": 0.9994288977727013,
+       "baseline_f1": 0.9980049671448981,
+       "line_precision": 1.0,
+       "line_recall": 0.971830985915493,
+       "line_f1": 0.9857142857142858,
+       "matched": 69,
+       "predicted": 69,
+       "reference": 71
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0078",
+       "size": [
+        1456,
+        1928
+       ],
+       "baseline_precision": 0.9985148514851485,
+       "baseline_recall": 0.9992570579494799,
+       "baseline_f1": 0.9988858168461106,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 71,
+       "predicted": 71,
+       "reference": 71
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0085",
+       "size": [
+        1456,
+        1928
+       ],
+       "baseline_precision": 0.9953703703703703,
+       "baseline_recall": 0.9997422015983501,
+       "baseline_f1": 0.997551496052064,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 70,
+       "predicted": 70,
+       "reference": 70
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0091",
+       "size": [
+        1456,
+        1920
+       ],
+       "baseline_precision": 0.9923591212989494,
+       "baseline_recall": 0.9995187680461982,
+       "baseline_f1": 0.9959260772820024,
+       "line_precision": 1.0,
+       "line_recall": 0.974025974025974,
+       "line_f1": 0.9868421052631579,
+       "matched": 75,
+       "predicted": 75,
+       "reference": 77
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0019",
+       "size": [
+        1086,
+        1717
+       ],
+       "baseline_precision": 0.9990212071778141,
+       "baseline_recall": 0.9993552546744036,
+       "baseline_f1": 0.999188203006512,
+       "line_precision": 1.0,
+       "line_recall": 0.972972972972973,
+       "line_f1": 0.9863013698630138,
+       "matched": 36,
+       "predicted": 36,
+       "reference": 37
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0021",
+       "size": [
+        1081,
+        1714
+       ],
+       "baseline_precision": 0.9996677740863787,
+       "baseline_recall": 0.999670510708402,
+       "baseline_f1": 0.9996691423955175,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 35
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0027",
+       "size": [
+        1103,
+        1717
+       ],
+       "baseline_precision": 0.9987684729064039,
+       "baseline_recall": 1.0,
+       "baseline_f1": 0.9993838570548367,
+       "line_precision": 1.0,
+       "line_recall": 0.9722222222222222,
+       "line_f1": 0.9859154929577464,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 36
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0037",
+       "size": [
+        1111,
+        1716
+       ],
+       "baseline_precision": 0.9910921766072812,
+       "baseline_recall": 0.9992280972597453,
+       "baseline_f1": 0.9951435081512684,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 35
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0050",
+       "size": [
+        1100,
+        1711
+       ],
+       "baseline_precision": 0.9982788296041308,
+       "baseline_recall": 0.9986366734832992,
+       "baseline_f1": 0.9984577194812062,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 35
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0070",
+       "size": [
+        1099,
+        1714
+       ],
+       "baseline_precision": 0.9491408934707903,
+       "baseline_recall": 0.983016304347826,
+       "baseline_f1": 0.9657816397738447,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 36,
+       "predicted": 36,
+       "reference": 36
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0071",
+       "size": [
+        1098,
+        1714
+       ],
+       "baseline_precision": 0.9965727341964966,
+       "baseline_recall": 0.9996206373292867,
+       "baseline_f1": 0.9980943589057746,
+       "line_precision": 0.972972972972973,
+       "line_recall": 1.0,
+       "line_f1": 0.9863013698630138,
+       "matched": 36,
+       "predicted": 37,
+       "reference": 36
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0083",
+       "size": [
+        1107,
+        1713
+       ],
+       "baseline_precision": 0.9934241427900423,
+       "baseline_recall": 0.9995327102803738,
+       "baseline_f1": 0.9964690649183908,
+       "line_precision": 0.9705882352941176,
+       "line_recall": 1.0,
+       "line_f1": 0.9850746268656716,
+       "matched": 33,
+       "predicted": 34,
+       "reference": 33
+      }
+     ]
+    },
+    "test": {
+     "pages": 18,
+     "seconds": 2.424736976623535,
+     "baseline_precision": 0.9925595608000363,
+     "baseline_recall": 0.9991951905237574,
+     "baseline_f1": 0.9958051326203647,
+     "line_precision": 0.9813432618665177,
+     "line_recall": 0.9863192195755665,
+     "line_f1": 0.9832351985176007,
+     "predicted": 913,
+     "reference": 903,
+     "by_source": {
+      "ABCH_commentary": {
+       "pages": 10,
+       "baseline_f1": 0.9971559116387236,
+       "line_precision": 0.9718983518402123,
+       "line_recall": 0.9891344851569002,
+       "line_f1": 0.9795746888435184,
+       "predicted": 629,
+       "reference": 616
+      },
+      "Mahabhashya": {
+       "pages": 8,
+       "baseline_f1": 0.9941166588474161,
+       "line_precision": 0.9931493993993994,
+       "line_recall": 0.9828001375988992,
+       "line_f1": 0.9878108356102033,
+       "predicted": 284,
+       "reference": 287
+      }
+     },
+     "per_page": [
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0021",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.995438175270108,
+       "baseline_recall": 0.9995213020584012,
+       "baseline_f1": 0.9974755601522199,
+       "line_precision": 0.9459459459459459,
+       "line_recall": 1.0,
+       "line_f1": 0.9722222222222222,
+       "matched": 35,
+       "predicted": 37,
+       "reference": 35
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0023",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9940758293838863,
+       "baseline_recall": 1.0,
+       "baseline_f1": 0.9970291146761735,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 36,
+       "predicted": 36,
+       "reference": 36
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0024",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9945872801082544,
+       "baseline_recall": 1.0,
+       "baseline_f1": 0.9972862957937584,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 34,
+       "predicted": 34,
+       "reference": 34
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0039",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.9977148080438757,
+       "baseline_recall": 0.9997710098465766,
+       "baseline_f1": 0.9987418506233557,
+       "line_precision": 0.972972972972973,
+       "line_recall": 0.9863013698630136,
+       "line_f1": 0.979591836734694,
+       "matched": 72,
+       "predicted": 74,
+       "reference": 73
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0056",
+       "size": [
+        1478,
+        1934
+       ],
+       "baseline_precision": 0.977964842782867,
+       "baseline_recall": 0.9994950770007573,
+       "baseline_f1": 0.9886127511987712,
+       "line_precision": 0.813953488372093,
+       "line_recall": 0.9859154929577465,
+       "line_f1": 0.89171974522293,
+       "matched": 70,
+       "predicted": 86,
+       "reference": 71
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0072",
+       "size": [
+        1456,
+        1928
+       ],
+       "baseline_precision": 0.9980587236107741,
+       "baseline_recall": 0.9987872908076644,
+       "baseline_f1": 0.9984228742970775,
+       "line_precision": 0.9861111111111112,
+       "line_recall": 0.9861111111111112,
+       "line_f1": 0.9861111111111112,
+       "matched": 71,
+       "predicted": 72,
+       "reference": 72
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0093",
+       "size": [
+        1456,
+        1920
+       ],
+       "baseline_precision": 0.9973804846103471,
+       "baseline_recall": 0.999562650338946,
+       "baseline_f1": 0.998470375190504,
+       "line_precision": 1.0,
+       "line_recall": 0.9746835443037974,
+       "line_f1": 0.9871794871794872,
+       "matched": 77,
+       "predicted": 77,
+       "reference": 79
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0095",
+       "size": [
+        1456,
+        1920
+       ],
+       "baseline_precision": 0.9972914409534128,
+       "baseline_recall": 1.0,
+       "baseline_f1": 0.9986438839164633,
+       "line_precision": 1.0,
+       "line_recall": 0.9861111111111112,
+       "line_f1": 0.993006993006993,
+       "matched": 71,
+       "predicted": 71,
+       "reference": 72
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0096",
+       "size": [
+        1456,
+        1920
+       ],
+       "baseline_precision": 0.9973219068023568,
+       "baseline_recall": 0.9997315436241611,
+       "baseline_f1": 0.9985252714841132,
+       "line_precision": 1.0,
+       "line_recall": 0.9722222222222222,
+       "line_f1": 0.9859154929577464,
+       "matched": 70,
+       "predicted": 70,
+       "reference": 72
+      },
+      {
+       "source": "ABCH_commentary",
+       "page": "page_0100",
+       "size": [
+        1456,
+        1920
+       ],
+       "baseline_precision": 0.9979716024340771,
+       "baseline_recall": 0.998730964467005,
+       "baseline_f1": 0.9983511390547992,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 72,
+       "predicted": 72,
+       "reference": 72
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0020",
+       "size": [
+        1082,
+        1714
+       ],
+       "baseline_precision": 0.9994279176201373,
+       "baseline_recall": 1.0,
+       "baseline_f1": 0.9997138769670958,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 37,
+       "predicted": 37,
+       "reference": 37
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0024",
+       "size": [
+        1087,
+        1714
+       ],
+       "baseline_precision": 0.9271585557299843,
+       "baseline_recall": 0.9937830276655268,
+       "baseline_f1": 0.9593154155272726,
+       "line_precision": 0.9722222222222222,
+       "line_recall": 0.9722222222222222,
+       "line_f1": 0.9722222222222222,
+       "matched": 35,
+       "predicted": 36,
+       "reference": 36
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0033",
+       "size": [
+        1115,
+        1718
+       ],
+       "baseline_precision": 0.9982332155477032,
+       "baseline_recall": 0.9989488437281009,
+       "baseline_f1": 0.9985909014263326,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 35
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0057",
+       "size": [
+        1118,
+        1714
+       ],
+       "baseline_precision": 1.0,
+       "baseline_recall": 0.9993898718730934,
+       "baseline_f1": 0.9996948428440647,
+       "line_precision": 1.0,
+       "line_recall": 0.9473684210526315,
+       "line_f1": 0.972972972972973,
+       "matched": 36,
+       "predicted": 36,
+       "reference": 38
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0065",
+       "size": [
+        1103,
+        1714
+       ],
+       "baseline_precision": 0.9984585741811175,
+       "baseline_recall": 0.9992343032159265,
+       "baseline_f1": 0.9988462880858973,
+       "line_precision": 0.972972972972973,
+       "line_recall": 1.0,
+       "line_f1": 0.9863013698630138,
+       "matched": 36,
+       "predicted": 37,
+       "reference": 36
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0067",
+       "size": [
+        1109,
+        1713
+       ],
+       "baseline_precision": 0.9979360165118679,
+       "baseline_recall": 0.9996562392574768,
+       "baseline_f1": 0.9987953872014108,
+       "line_precision": 1.0,
+       "line_recall": 0.9722222222222222,
+       "line_f1": 0.9859154929577464,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 36
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0081",
+       "size": [
+        1089,
+        1716
+       ],
+       "baseline_precision": 0.9980864906238041,
+       "baseline_recall": 0.9992421371731717,
+       "baseline_f1": 0.9986639795721961,
+       "line_precision": 1.0,
+       "line_recall": 0.9705882352941176,
+       "line_f1": 0.9850746268656716,
+       "matched": 33,
+       "predicted": 33,
+       "reference": 34
+      },
+      {
+       "source": "Mahabhashya",
+       "page": "page_0086",
+       "size": [
+        1073,
+        1695
+       ],
+       "baseline_precision": 0.9989662301860786,
+       "baseline_recall": 0.9996591683708248,
+       "baseline_f1": 0.9993125791550589,
+       "line_precision": 1.0,
+       "line_recall": 1.0,
+       "line_f1": 1.0,
+       "matched": 35,
+       "predicted": 35,
+       "reference": 35
+      }
+     ]
+    }
+   }
+  }
+ },
+ "files": {
+  "pipeline.json": "9c1bf73c832acba7e8cdeca975d7a85bc807efc9f93d56374fb4d22da751f373",
+  "recogniser_chars.json": "320dc980d5a284fd5d519199d29d7c7b7fa1f7c4ee30bde6f8516039b81d90b4"
+ },
+ "licence": "weights: segmenter and recogniser CC BY-NC-SA 4.0; language model: CC BY-NC-SA 4.0; training data: the printed Devanagari line pairs supplied for this pack (ABCH commentary and Mahabhashya Surya CTC sets) for the recogniser, and the printed pages of those books with their Surya line boxes for the segmenter"
+}

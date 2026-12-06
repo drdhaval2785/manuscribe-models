@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T17:17:23",
+ "updated": "2026-12-06T22:27:05",
  "software": {
   "devanagari-manuscript-ocr": "0.14.2",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -632,6 +632,25 @@
     "recogniser": "PaddleOCR PP-OCRv5 (Devanagari, official)"
    },
    "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
+  },
+  {
+   "id": "pack-20261206-print-p2",
+   "manifest": "packs/pack-20261206-print-p2/manifest.json",
+   "created": "2026-12-06T22:12:15",
+   "script": "sa-Deva",
+   "origin": "manuscribe",
+   "pipeline_version": 2,
+   "spacer_version": null,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 2
+   },
+   "bytes": 15557303,
+   "models": {
+    "segmenter": "printseg1",
+    "recogniser": "printed1"
+   },
+   "licence": "CC BY-NC-SA 4.0"
   }
  ],
  "runtimes": {
