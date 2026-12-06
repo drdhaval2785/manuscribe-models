@@ -28,7 +28,7 @@
         "ta-Taml": "adapted-paddle-ppocrv5-ta",
         "te-Telu": "adapted-paddle-ppocrv5-te",
         "th-Thai": "adapted-paddle-ppocrv5-th",
-        "kn-Knda": "adapted-easyocr-kannada-g2",
+        "kn-Knda": "adapted-easyocr-kannada-g2"
     },
     "packs": [
         {
