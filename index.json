@@ -29,7 +29,6 @@
         "te-Telu": "adapted-paddle-ppocrv5-te",
         "th-Thai": "adapted-paddle-ppocrv5-th",
         "kn-Knda": "adapted-easyocr-kannada-g2",
-        "deva-Deva": "adapted-paddleocr-devanagari-official"
     },
     "packs": [
         {
@@ -487,44 +486,6 @@
             "models": {
                 "segmenter": "tseg-latn1",
                 "recogniser": "EasyOCR Kannada (generation 2)"
-            },
-            "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
-        },
-        {
-            "id": "adapted-paddleocr-devanagari-xberg-io",
-            "manifest": "packs/adapted-paddleocr-devanagari-xberg-io/manifest.json",
-            "created": "2026-12-05T10:49:00",
-            "script": "deva-Deva",
-            "origin": "adapted",
-            "pipeline_version": 6,
-            "spacer_version": null,
-            "needs": {
-                "runtime": "onnxruntime-web-1.31.1",
-                "pipeline_version": 6
-            },
-            "bytes": 16531670,
-            "models": {
-                "segmenter": "tseg1",
-                "recogniser": "PaddleOCR PP-OCRv5 (Devanagari)"
-            },
-            "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
-        },
-        {
-            "id": "adapted-paddleocr-devanagari-official",
-            "manifest": "packs/adapted-paddleocr-devanagari-official/manifest.json",
-            "created": "2026-12-05T16:48:42",
-            "script": "deva-Deva",
-            "origin": "adapted",
-            "pipeline_version": 6,
-            "spacer_version": null,
-            "needs": {
-                "runtime": "onnxruntime-web-1.31.1",
-                "pipeline_version": 6
-            },
-            "bytes": 15494367,
-            "models": {
-                "segmenter": "tseg1",
-                "recogniser": "PaddleOCR PP-OCRv5 (Devanagari, official)"
             },
             "licence": "segmenter CC BY-NC-SA 4.0; recogniser Apache-2.0"
         },
