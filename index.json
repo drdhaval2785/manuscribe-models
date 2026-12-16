@@ -1,13 +1,13 @@
 {
     "schema": 1,
-    "updated": "2026-12-06T22:27:05",
+    "updated": "2026-12-16T16:30:00",
     "software": {
         "devanagari-manuscript-ocr": "0.14.3",
         "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
     },
-    "latest": "pack-20261128b-p2-s1",
+    "latest": "pack-20261216-p2-s1",
     "latest_by_script": {
-        "sa-Deva": "pack-20261128b-p2-s1",
+        "sa-Deva": "pack-20261216-p2-s1",
         "la-Latn": "adapted-catmus-medieval-1.6.0-latn1",
         "ja-Jpan": "adapted-ndl-kotenseki-lite-1.4.3",
         "lzh-Hant": "adapted-chat-0",
@@ -31,6 +31,27 @@
         "kn-Knda": "adapted-easyocr-kannada-g2"
     },
     "packs": [
+        {
+            "id": "pack-20261216-p2-s1",
+            "manifest": "packs/pack-20261216-p2-s1/manifest.json",
+            "created": "2026-12-16T16:13:10",
+            "script": "sa-Deva",
+            "origin": "manuscribe",
+            "pipeline_version": 2,
+            "spacer_version": 1,
+            "needs": {
+                "runtime": "onnxruntime-web-1.31.1",
+                "pipeline_version": 2,
+                "spacer_version": 1
+            },
+            "bytes": 28898488,
+            "models": {
+                "segmenter": "tseg2",
+                "recogniser": "pool4b",
+                "spacer": "full_e10_s1"
+            },
+            "licence": "segmenter, recogniser, language model CC BY-NC-SA 4.0; spacer CC BY-SA 4.0"
+        },
         {
             "id": "pack-20261128b-p2-s1",
             "manifest": "packs/pack-20261128b-p2-s1/manifest.json",
