@@ -6,30 +6,7 @@ A recognition pack for Manuscribe: the line segmenter, the line recogniser and t
 
 Run `tseg2`. [tseg] run tseg2: train 3185 pages, val 138, test 219; 237 pages left out because Kraken's segmentation of them is doubtful (data/tseg/flagged_pages.tsv); device mps
 
-Trained on pages of these manuscripts (pages each, 3185 in all, as the training split stands at this pack's build; the run's log above gives the split it was trained on):
-
-- AKGM_0025383: 189
-- LDII_15152: 42
-- LDII_17963: 214
-- LDII_1806: 148
-- LDII_19634: 321
-- LDII_22995: 24
-- LDII_24075: 22
-- LDII_24083: 25
-- LDII_24140: 64
-- LDII_3746: 182
-- LDII_38386: 130
-- LDII_4278: 116
-- LDII_45071: 116
-- LDII_45364: 121
-- LDII_6487: 76
-- LDII_7105: 226
-- LDII_80136: 56
-- LDII_82320: 139
-- LDII_82328: 180
-- LDII_82668: 123
-- LDII_85885: 258
-- LDII_9851: 147
+Trained on manuscripts: AKGM_0025383; LDII series (15152, 17963, 1806, 19634, 22995, 24075, 24083, 24140, 3746, 38386, 4278, 45071, 45364, 6487, 7105, 80136, 82320, 82328, 82668, 85885, 9851); RTJ series (1065, 1127, 1307, 1309, 1406, 1633, 4078, 4387, 4740, 4818, 4826, 4853, 4858, 4894, 4913, 4914, 4930, 4966, 4972, 5294, 5295, 5520, 5605, 5753, 6025); UPSS series (1322, 2042).
 
 Training images are 608–756 px high (median 685); Manuscribe renders a side at about the median.
 
@@ -64,9 +41,5 @@ Lines are read with a character 6-gram language model: a prefix beam search over
 - `own` (weight 0.3): 2,724,001 letters of the manuscripts' own transcriptions (LDII_1806 68, LDII_19634 697, LDII_4278 44, LDII_45364 60, LDII_6487 60, LDII_80136 72, LDII_82320 60, LDII_82668 104, LDII_85885 4509, LDII_9851 52, RTJ_1065 98, RTJ_1127 710, RTJ_1307 115, RTJ_1309 157, RTJ_1406 340, RTJ_1633 2478, RTJ_4078 300, RTJ_4387 1792, RTJ_4740 1227, RTJ_4818 1114, RTJ_4826 1058, RTJ_4853 1230, RTJ_4858 82, RTJ_4894 372, RTJ_4913 159, RTJ_4914 7403, RTJ_4930 1336, RTJ_4966 825, RTJ_4972 2110, RTJ_5294 736, RTJ_5295 226, RTJ_5520 5956, RTJ_5605 951, RTJ_5753 252, RTJ_6025 922, UPSS_1322 924, UPSS_2042 52 lines); 2,359,148 n-grams; 11.6 MB.
 
 Measured on lines never trained on: 2026-11-26, the pooled recogniser pool2 on the last page of each of its ten manuscripts, a quarter fewer character errors (3.79 % to 2.85 %) and three tenths fewer akṣara errors (6.18 % to 4.28 %) than reading letter by letter; 2026-11-27, pool3b on held-out test pages, LDII_85885 2.77 % to 2.31 %, RTJ_4387 3.41 % to 2.58 %, RTJ_4914 4.81 % to 3.21 %, RTJ_1127 2.40 % to 1.78 % of characters wrong. Daṇḍas and digits are not its business.
-
-## Consent
-
-No contributed data: the segmenter and the recogniser learned from the developer's own manuscripts only.
 
 Language and script: sa-Deva only. Lines and pages of another language or script are never mixed into these models' training.
