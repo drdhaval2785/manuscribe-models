@@ -71,14 +71,15 @@ Training images are 655–2345 px high (median 1033); Manuscribe renders a side 
 
 ## Recogniser
 
-Characters: 75. Trained, run after run:
+Characters: 75. Best pass 39 (validation mean CER 8.79 %). Trained, run after run:
 
-- `` on 
 - `sharada2` on 3 manuscripts at once, each given the same share of every pass: MB_00644, RTJ_3887, UPSS_72, cut from the U-Net's segmentation as Manuscribe cuts them
 - `sharada3` on 5 manuscripts at once, each given the same share of every pass: AS_001, AS_002, MB_00644, RTJ_3887, UPSS_72, cut from the U-Net's segmentation as Manuscribe cuts them
 - `sharada4` on 7 manuscripts at once, each given the same share of every pass: AS_001, AS_002, AS_003, AS_004, MB_00644, RTJ_3887, UPSS_72, cut from the U-Net's segmentation as Manuscribe cuts them
 
-The transcriptions of RTJ_3887 (RTJ_3887_etext_clean.txt, e-text RTJ_3887_etext_clean.txt), UPSS_72 (UPSS_72_etext_clean.txt, e-text UPSS_72_etext_clean.txt) are Muktabodha Indological Research Institute's diplomatic e-texts (muktabodha.org, CC BY-NC 4.0), typed from eGangotri's scans of manuscripts of the Shri Raghunath Temple MSS Library, Jammu (RTJ) and the Uttar Pradesh Sanskrit Sansthan, Lucknow (UPSS); their lines were paired with the scans' rows by devanagari-manuscript-ocr's msocr/muktabodha.py. That is why this recogniser and the language model are under CC BY-NC-SA 4.0.
+The transcriptions of AS_001, AS_002, AS_003, AS_004 are the developer's own.
+
+The transcriptions of RTJ_3887 (bhuvaneśvarī pañcāṅgam rudrayāmale, e-text M00630), UPSS_72 (mātṛkātantra, e-text M00634) are Muktabodha Indological Research Institute's diplomatic e-texts (muktabodha.org, CC BY-NC 4.0), typed from eGangotri's scans of manuscripts of the Shri Raghunath Temple MSS Library, Jammu (RTJ) and the Uttar Pradesh Sanskrit Sansthan, Lucknow (UPSS); their lines were paired with the scans' rows by devanagari-manuscript-ocr's msocr/muktabodha.py. That is why this recogniser and the language model are under CC BY-NC-SA 4.0.
 
 It reads the hands it learned from best; a hand it has never seen reads worse, the more so the further that hand is from these. Pooling over more hands is what makes it read new ones better.
 

@@ -178,10 +178,6 @@
        "RTJ_3887",
        "UPSS_72"
       ]
-     },
-     {
-      "run": "",
-      "manuscript": ""
      }
     ],
     "contributions": [],
@@ -190,13 +186,13 @@
     "muktabodha": [
      {
       "manuscript": "RTJ_3887",
-      "etext": "RTJ_3887_etext_clean.txt",
-      "title": "RTJ_3887_etext_clean.txt"
+      "etext": "M00630",
+      "title": "bhuvaneśvarī pañcāṅgam rudrayāmale"
      },
      {
       "manuscript": "UPSS_72",
-      "etext": "UPSS_72_etext_clean.txt",
-      "title": "UPSS_72_etext_clean.txt"
+      "etext": "M00634",
+      "title": "mātṛkātantra"
      }
     ]
    }
