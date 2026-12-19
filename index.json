@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T16:07:02",
+ "updated": "2026-12-19T20:34:02",
  "software": {
   "devanagari-manuscript-ocr": "0.14.3",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -30,7 +30,7 @@
   "th-Thai": "adapted-paddle-ppocrv5-th",
   "kn-Knda": "adapted-easyocr-kannada-g2",
   "deva-Deva": "adapted-paddleocr-devanagari-official",
-  "sa-Shrd": "pack-20261219-sa-Shrd"
+  "sa-Shrd": "pack-20261219-sa-Shrdb"
  },
  "packs": [
   {
@@ -702,6 +702,27 @@
     "spacer_version": 1
    },
    "bytes": 28872191,
+   "models": {
+    "segmenter": "tseg2",
+    "recogniser": "sharada4",
+    "spacer": "full_e10_s1"
+   },
+   "licence": "segmenter, recogniser, language model CC BY-NC-SA 4.0; spacer CC BY-SA 4.0"
+  },
+  {
+   "id": "pack-20261219-sa-Shrdb",
+   "manifest": "packs/pack-20261219-sa-Shrdb/manifest.json",
+   "created": "2026-12-19T20:33:56",
+   "script": "sa-Shrd",
+   "origin": "manuscribe",
+   "pipeline_version": 2,
+   "spacer_version": 1,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 2,
+    "spacer_version": 1
+   },
+   "bytes": 28875283,
    "models": {
     "segmenter": "tseg2",
     "recogniser": "sharada4",
