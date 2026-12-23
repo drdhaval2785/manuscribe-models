@@ -126,24 +126,27 @@
     "url": "https://huggingface.co/achimrabus/crnn-ctc-glagolitic/resolve/main/best_model.pt",
     "sha256": "ee2544d9f8e5de7bf9c153834bc02dd8d122315920851993f91fe7c8d152e613",
     "licence": "Apache-2.0",
-    "credit": "Achim Rabus (University of Freiburg), trained on Croatian Glagolitic manuscripts of the 14th and 15th centuries (Cod. Vind. Slav. 3, the Breviary of Vid of Omišalj; the second Beram Breviary; ground truth by Sanja Zubčić, Jagoda and Guido Kappel); 5.3 % of letters wrong on its validation lines; it writes a Latin transliteration, resolving the commonest abbreviations, not Glagolitic letters",
+    "credit": "Achim Rabus (University of Freiburg), trained on Croatian Glagolitic manuscripts of the 14th and 15th centuries (Cod. Vind. Slav. 3, the Breviary of Vid of Omi\u0161alj; the second Beram Breviary; ground truth by Sanja Zub\u010di\u0107, Jagoda and Guido Kappel); 5.3 % of letters wrong on its validation lines; it writes a Latin transliteration, resolving the commonest abbreviations, not Glagolitic letters",
     "format": "PyTorch checkpoint (CRNN-CTC)",
-    "converted": "built from its model_config.json and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 1.8e-05"
+    "converted": "built from its model_config.json and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 1.8e-05"
    },
    "card": {
     "architecture": "CRNN [12, 24, 48, 48] [2, 2, 0, 2], BiLSTM 3x256",
     "classes": 77
-   }
+   },
+   "fetch": "../../recogniser/adapted/rabus-crnn-glagolitic/recogniser.onnx"
   }
  },
  "files": {
   "pipeline.json": {
    "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
-   "bytes": 1928
+   "bytes": 1928,
+   "fetch": "../../pipeline/v6/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "8228a57b7814b3d1cc8f19d1c2cb941c0d1649a127728580f339a25f6f805aee",
-   "bytes": 413
+   "bytes": 413,
+   "fetch": "../../recogniser/adapted/rabus-crnn-glagolitic/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (CRNN-CTC Glagolitic (Rabus)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",

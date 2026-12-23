@@ -951,24 +951,26 @@
     "licence": "Apache-2.0",
     "credit": "Benjamin Kiessling (ALMAnaCH, Inria Paris), for kraken: one recogniser of 44 languages in 10 scripts, handwritten and printed, trained on public and private data that its card lists; 5.4 % of letters wrong on its makers' test lines over all, Arabic 13.6 %, Persian 6.0 %, Ottoman Turkish 7.2 %, Urdu 5.7 % (a random split, not by manuscript)",
     "format": "kraken safetensors",
-    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 2.4e-05"
+    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 2.4e-05"
    },
    "card": {
     "architecture": "PPOCRv6Model small",
     "accuracy": null,
     "classes": 1623
    },
-   "fetch": "../../shared/ppocrv6-small/recogniser.onnx"
+   "fetch": "../../recogniser/adapted/ppocrv6-small/recogniser.onnx"
   }
  },
  "files": {
   "pipeline.json": {
    "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
-   "bytes": 1928
+   "bytes": 1928,
+   "fetch": "../../pipeline/v6/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "607eda7698dd149d09fe44a7d0d3687e77fddef08719fca331bb0503adc79ce6",
-   "bytes": 10483
+   "bytes": 10483,
+   "fetch": "../../recogniser/adapted/ppocrv6-small-arab/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (PP-OCRv6 (small)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",

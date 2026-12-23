@@ -115,17 +115,20 @@
    },
    "card": {
     "classes": 570
-   }
+   },
+   "fetch": "../../recogniser/adapted/paddleocr-devanagari-official/recogniser.onnx"
   }
  },
  "files": {
   "pipeline.json": {
    "sha256": "8e5e7fb8d4b6f3aaa8cebcafd4a4b93255d57fdb32ce01c8357c5e6d4f811ebd",
-   "bytes": 1929
+   "bytes": 1929,
+   "fetch": "../../pipeline/v2/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "5080918f956b78056980e3ffaf79aad187699326f3c0428883ee3cc10a6ea55f",
-   "bytes": 3654
+   "bytes": 3654,
+   "fetch": "../../recogniser/adapted/paddleocr-devanagari-official/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 (Devanagari, official)); segmenter CC BY-NC-SA 4.0 (tseg1)",

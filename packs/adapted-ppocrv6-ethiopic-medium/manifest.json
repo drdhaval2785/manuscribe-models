@@ -950,25 +950,28 @@
     "url": "https://zenodo.org/api/records/22757232/files/pp-ocrv6-ethiopic.safetensors/content",
     "sha256": "5a846315234fcbdfc2f591ca314d8c4b1eb8224b73d15ddac29c7ec9d4d4d426",
     "licence": "Apache-2.0",
-    "credit": "Teodor Bors, PP-OCRv6 (medium, Benjamin Kiessling) fine-tuned with kraken on about 18,000 lines of some 49 Geʽez manuscripts (with some Amharic) of the British Library, Princeton, vHMML/EMML, the BnF, the Vatican, the Walters and others; 0.33 % of letters wrong on pages held out of the same manuscripts, an early checkpoint its maker expects to improve",
+    "credit": "Teodor Bors, PP-OCRv6 (medium, Benjamin Kiessling) fine-tuned with kraken on about 18,000 lines of some 49 Ge\u02bdez manuscripts (with some Amharic) of the British Library, Princeton, vHMML/EMML, the BnF, the Vatican, the Walters and others; 0.33 % of letters wrong on pages held out of the same manuscripts, an early checkpoint its maker expects to improve",
     "format": "kraken safetensors",
-    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 4e-05"
+    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 4e-05"
    },
    "card": {
     "architecture": "PPOCRv6Model medium",
     "accuracy": null,
     "classes": 1654
-   }
+   },
+   "fetch": "../../recogniser/adapted/ppocrv6-ethiopic-medium/recogniser.onnx"
   }
  },
  "files": {
   "pipeline.json": {
    "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
-   "bytes": 1928
+   "bytes": 1928,
+   "fetch": "../../pipeline/v6/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "a1751fddfc4f66e619770f1705d059f57ffa5b4e1ed6349dd289f41ec6c7825d",
-   "bytes": 10700
+   "bytes": 10700,
+   "fetch": "../../recogniser/adapted/ppocrv6-ethiopic-medium/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (Pre-Alpha PP-OCRv6 (medium) Ethiopic); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",

@@ -71,7 +71,8 @@
     "contributions": [],
     "licence": "CC BY-NC-SA 4.0",
     "consent": "the developer's own manuscripts only; no contributed data"
-   }
+   },
+   "fetch": "../../segmenter/tseg1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -245,7 +246,8 @@
       "title": "tatvazodhanam"
      }
     ]
-   }
+   },
+   "fetch": "../../recogniser/devanagari/pool3b/recogniser.onnx"
   },
   "spacer": {
    "file": "spacer.onnx",
@@ -275,11 +277,12 @@
    "bytes": 13352928,
    "licence": "CC BY-SA 4.0",
    "card": {
-    "texts": "Pramāṇa's open release: Sanskrit Wikisource (CC BY-SA), SARIT (CC BY-SA), Ambuda (CC0)",
+    "texts": "Pram\u0101\u1e47a's open release: Sanskrit Wikisource (CC BY-SA), SARIT (CC BY-SA), Ambuda (CC0)",
     "run": "full_e10_s1",
     "licence": "CC BY-SA 4.0",
     "consent": "openly licensed texts; no manuscript images"
-   }
+   },
+   "fetch": "../../spacer/full_e10_s1/spacer.onnx"
   }
  },
  "lm": {
@@ -301,7 +304,8 @@
     "folder": "/Users/Shared/drdhaval2785/sanskrit-lexica-for-annotation",
     "files": 115,
     "sha256": "d90ec6ed47812cb7a767f14255cc2160f0cef819461dd2b335c052c78857131a",
-    "licence": "CC BY-NC-SA 4.0"
+    "licence": "CC BY-NC-SA 4.0",
+    "fetch": "../../language_model/sanskrit/lm-20261127/lexica.bin.gz"
    },
    {
     "name": "own",
@@ -407,7 +411,8 @@
      }
     ],
     "sha256": "dab990556dabfd9893486189cf72f175b39b6e4adb2be80e78807f1b587d8bed",
-    "licence": "CC BY-NC-SA 4.0"
+    "licence": "CC BY-NC-SA 4.0",
+    "fetch": "../../language_model/sanskrit/lm-20261127/own.bin.gz"
    }
   ],
   "decoding": {
@@ -417,23 +422,26 @@
    "prune": -7.0,
    "boundary_repeat": 0.5
   },
-  "meaning": "character n-grams over the letters of the Devanagari block (daṇḍas, digits and marks one boundary symbol), mixed by weight; lines are read by a prefix beam search over the recogniser's probabilities with pipeline.json's lm parameters (msocr/lm.py, Manuscribe's recoglm.js)"
+  "meaning": "character n-grams over the letters of the Devanagari block (da\u1e47\u1e0das, digits and marks one boundary symbol), mixed by weight; lines are read by a prefix beam search over the recogniser's probabilities with pipeline.json's lm parameters (msocr/lm.py, Manuscribe's recoglm.js)"
  },
  "files": {
   "pipeline.json": {
    "sha256": "8e5e7fb8d4b6f3aaa8cebcafd4a4b93255d57fdb32ce01c8357c5e6d4f811ebd",
-   "bytes": 1929
+   "bytes": 1929,
+   "fetch": "../../pipeline/v2/pipeline.json"
   },
   "spacer.json": {
    "sha256": "dfc05a52d5d711c491c50fbce5e35cbf5a67314c724772b9438af286dcc93991",
-   "bytes": 3628
+   "bytes": 3628,
+   "fetch": "../../spacer/full_e10_s1/spacer.json"
   },
   "recogniser_chars.json": {
    "sha256": "48c4f8948fdbf8c1e7abac2ff7bd41760a1ffb13c9f38eb2258752a2b4fe8854",
-   "bytes": 617
+   "bytes": 617,
+   "fetch": "../../recogniser/devanagari/pool3b/recogniser_chars.json"
   }
  },
- "licence": "weights: segmenter, recogniser and language model CC BY-NC-SA 4.0 (they may learn from CC BY-NC texts); word spacer CC BY-SA 4.0 (it learns from CC BY-SA texts); training data: the developer's own manuscripts, manuscripts transcribed by Muktabodha (CC BY-NC 4.0) and, for the spacer, CC BY-SA/CC0 texts (Pramāṇa)",
+ "licence": "weights: segmenter, recogniser and language model CC BY-NC-SA 4.0 (they may learn from CC BY-NC texts); word spacer CC BY-SA 4.0 (it learns from CC BY-SA texts); training data: the developer's own manuscripts, manuscripts transcribed by Muktabodha (CC BY-NC 4.0) and, for the spacer, CC BY-SA/CC0 texts (Pram\u0101\u1e47a)",
  "needs": {
   "runtime": "onnxruntime-web-1.31.1",
   "pipeline_version": 2,

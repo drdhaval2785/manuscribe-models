@@ -71,7 +71,8 @@
     "contributions": [],
     "licence": "CC BY-SA 4.0",
     "consent": "the developer's own manuscripts only; no contributed data"
-   }
+   },
+   "fetch": "../../segmenter/tseg1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -123,7 +124,8 @@
     "contributions": [],
     "licence": "CC BY-SA 4.0",
     "consent": "the developer's own manuscripts only; no contributed data"
-   }
+   },
+   "fetch": "../../recogniser/devanagari/ft6/recogniser.onnx"
   },
   "spacer": {
    "file": "spacer.onnx",
@@ -153,28 +155,32 @@
    "bytes": 13352928,
    "licence": "CC BY-SA 4.0",
    "card": {
-    "texts": "Pramāṇa's open release: Sanskrit Wikisource (CC BY-SA), SARIT (CC BY-SA), Ambuda (CC0)",
+    "texts": "Pram\u0101\u1e47a's open release: Sanskrit Wikisource (CC BY-SA), SARIT (CC BY-SA), Ambuda (CC0)",
     "run": "full_e10_s1",
     "licence": "CC BY-SA 4.0",
     "consent": "openly licensed texts; no manuscript images"
-   }
+   },
+   "fetch": "../../spacer/full_e10_s1/spacer.onnx"
   }
  },
  "files": {
   "pipeline.json": {
    "sha256": "46fec7cfdba5eaa2f7544607139b4fba1a95a4c67e3e88722504598ad5e3cb89",
-   "bytes": 1062
+   "bytes": 1062,
+   "fetch": "../../pipeline/v1/pipeline.json"
   },
   "spacer.json": {
    "sha256": "dfc05a52d5d711c491c50fbce5e35cbf5a67314c724772b9438af286dcc93991",
-   "bytes": 3628
+   "bytes": 3628,
+   "fetch": "../../spacer/full_e10_s1/spacer.json"
   },
   "recogniser_chars.json": {
    "sha256": "73c88b3e2f246d2c67b6fd0da0c101747c80cd7fddb2ec92e1b8b3146bb71a6f",
-   "bytes": 578
+   "bytes": 578,
+   "fetch": "../../recogniser/devanagari/ft6/recogniser_chars.json"
   }
  },
- "licence": "weights CC BY-SA 4.0; training data: the developer's own manuscripts and, for the spacer, CC BY-SA/CC0 texts (Pramāṇa)",
+ "licence": "weights CC BY-SA 4.0; training data: the developer's own manuscripts and, for the spacer, CC BY-SA/CC0 texts (Pram\u0101\u1e47a)",
  "needs": {
   "runtime": "onnxruntime-web-1.31.1",
   "pipeline_version": 1,

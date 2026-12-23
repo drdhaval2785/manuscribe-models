@@ -22,7 +22,7 @@
    "fetch": "https://raw.githubusercontent.com/ndl-lab/ndlkotenocr-lite/008c09838cfefec8fdcac72982d5d54a5051aefc/src/model/rtmdet-s-1280x1280.onnx",
    "kind": "rtmdet-lines",
    "licence": "CC BY 4.0",
-   "run": "NDL古典籍OCR-Lite 1.4.3 (RTMDet-s)",
+   "run": "NDL\u53e4\u5178\u7c4dOCR-Lite 1.4.3 (RTMDet-s)",
    "prepare": {
     "size": 1024,
     "pad": "square",
@@ -63,12 +63,12 @@
     "meaning": "a box for each line (x0, y0, x1, y1 in the square of 1024) and its score, after non-maximum suppression"
    },
    "source": {
-    "name": "NDL古典籍OCR-Lite 1.4.3",
+    "name": "NDL\u53e4\u5178\u7c4dOCR-Lite 1.4.3",
     "homepage": "https://github.com/ndl-lab/ndlkotenocr-lite",
     "url": "https://raw.githubusercontent.com/ndl-lab/ndlkotenocr-lite/008c09838cfefec8fdcac72982d5d54a5051aefc/src/model/rtmdet-s-1280x1280.onnx",
     "sha256": "f46267754d406431f6e035f9e20b8552af8ff1ab5ca13bcac8f4b1abbd02090c",
     "licence": "CC BY 4.0",
-    "credit": "National Diet Library, Japan (国立国会図書館): NDL古典籍OCR-Lite, trained on its classical Japanese and Chinese books (和古書, 漢籍); line detection by RTMDet, reading by PARSeq, reading order by its XY-cut",
+    "credit": "National Diet Library, Japan (\u56fd\u7acb\u56fd\u4f1a\u56f3\u66f8\u9928): NDL\u53e4\u5178\u7c4dOCR-Lite, trained on its classical Japanese and Chinese books (\u548c\u53e4\u66f8, \u6f22\u7c4d); line detection by RTMDet, reading by PARSeq, reading order by its XY-cut",
     "format": "ONNX",
     "converted": null,
     "commit": "008c09838cfefec8fdcac72982d5d54a5051aefc"
@@ -82,7 +82,7 @@
    "chars": "recogniser_chars.json",
    "classes": 7142,
    "licence": "CC BY 4.0",
-   "run": "NDL古典籍OCR-Lite 1.4.3 (PARSeq tiny)",
+   "run": "NDL\u53e4\u5178\u7c4dOCR-Lite 1.4.3 (PARSeq tiny)",
    "prepare": {
     "height": 32,
     "width": 384,
@@ -116,12 +116,12 @@
     "meaning": "at each step the logits of the end (class 0) and of every character (class k + 1 is chars[k])"
    },
    "source": {
-    "name": "NDL古典籍OCR-Lite 1.4.3",
+    "name": "NDL\u53e4\u5178\u7c4dOCR-Lite 1.4.3",
     "homepage": "https://github.com/ndl-lab/ndlkotenocr-lite",
     "url": "https://raw.githubusercontent.com/ndl-lab/ndlkotenocr-lite/008c09838cfefec8fdcac72982d5d54a5051aefc/src/model/parseq-ndl-32x384-tiny-10.onnx",
     "sha256": "fd75b2c435d053fab9f9e563393ee5b6654a41434b2358b50fb63498a2c85b79",
     "licence": "CC BY 4.0",
-    "credit": "National Diet Library, Japan (国立国会図書館): NDL古典籍OCR-Lite, trained on its classical Japanese and Chinese books (和古書, 漢籍); line detection by RTMDet, reading by PARSeq, reading order by its XY-cut",
+    "credit": "National Diet Library, Japan (\u56fd\u7acb\u56fd\u4f1a\u56f3\u66f8\u9928): NDL\u53e4\u5178\u7c4dOCR-Lite, trained on its classical Japanese and Chinese books (\u548c\u53e4\u66f8, \u6f22\u7c4d); line detection by RTMDet, reading by PARSeq, reading order by its XY-cut",
     "format": "ONNX",
     "converted": null,
     "commit": "008c09838cfefec8fdcac72982d5d54a5051aefc"
@@ -135,14 +135,15 @@
  "files": {
   "pipeline.json": {
    "sha256": "8e5e7fb8d4b6f3aaa8cebcafd4a4b93255d57fdb32ce01c8357c5e6d4f811ebd",
-   "bytes": 1929
+   "bytes": 1929,
+   "fetch": "../../pipeline/v2/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "adc91bce9d6af0173daa9a773b88965c2fc248366b974e44fa86d4e261ce4e1c",
    "bytes": 49744
   }
  },
- "licence": "segmenter and recogniser CC BY 4.0 (NDL古典籍OCR-Lite 1.4.3, National Diet Library, Japan)",
+ "licence": "segmenter and recogniser CC BY 4.0 (NDL\u53e4\u5178\u7c4dOCR-Lite 1.4.3, National Diet Library, Japan)",
  "software": {
   "devanagari-manuscript-ocr": "0.14.0"
  }

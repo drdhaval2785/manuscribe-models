@@ -142,7 +142,8 @@
  "files": {
   "pipeline.json": {
    "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
-   "bytes": 1928
+   "bytes": 1928,
+   "fetch": "../../pipeline/v6/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "8aa03fad51cd719c83590dfc4d7e3edea6f2a01f07a08fc476250f42322bb403",

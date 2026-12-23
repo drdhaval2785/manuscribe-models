@@ -129,22 +129,25 @@
     "licence": "Apache-2.0",
     "credit": "JaidedAI (EasyOCR): a line recogniser for printed Kannada (with Latin letters and digits), trained on lines rendered from fonts; manuscripts it never learned",
     "format": "PyTorch checkpoint (CRNN-CTC)",
-    "converted": "built with EasyOCR's own network classes (msocr.easyocr_net, Apache-2.0) and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 7.1e-05"
+    "converted": "built with EasyOCR's own network classes (msocr.easyocr_net, Apache-2.0) and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 7.1e-05"
    },
    "card": {
     "architecture": "EasyOCR generation 2 (VGG), BiLSTM x2 256",
     "classes": 168
-   }
+   },
+   "fetch": "../../recogniser/adapted/easyocr-kannada-g2/recogniser.onnx"
   }
  },
  "files": {
   "pipeline.json": {
    "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
-   "bytes": 1928
+   "bytes": 1928,
+   "fetch": "../../pipeline/v6/pipeline.json"
   },
   "recogniser_chars.json": {
    "sha256": "60d41f4c4ac4b2609b010f669d99a85829fbbfc9f9d69f6f8a989117a5416e80",
-   "bytes": 981
+   "bytes": 981,
+   "fetch": "../../recogniser/adapted/easyocr-kannada-g2/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (EasyOCR Kannada (generation 2)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",
