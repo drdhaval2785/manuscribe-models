@@ -98,7 +98,7 @@
     "from": "data/tseg/models/tseg1/best.pt",
     "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
    },
-   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+   "fetch": "../../segmenter/tseg-latn1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",

@@ -98,7 +98,7 @@
     "from": "data/tseg/models/tseg1/best.pt",
     "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
    },
-   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+   "fetch": "../../segmenter/tseg-latn1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -950,9 +950,9 @@
     "url": "https://zenodo.org/api/records/22757232/files/pp-ocrv6-ethiopic.safetensors/content",
     "sha256": "5a846315234fcbdfc2f591ca314d8c4b1eb8224b73d15ddac29c7ec9d4d4d426",
     "licence": "Apache-2.0",
-    "credit": "Teodor Bors, PP-OCRv6 (medium, Benjamin Kiessling) fine-tuned with kraken on about 18,000 lines of some 49 Ge\u02bdez manuscripts (with some Amharic) of the British Library, Princeton, vHMML/EMML, the BnF, the Vatican, the Walters and others; 0.33 % of letters wrong on pages held out of the same manuscripts, an early checkpoint its maker expects to improve",
+    "credit": "Teodor Bors, PP-OCRv6 (medium, Benjamin Kiessling) fine-tuned with kraken on about 18,000 lines of some 49 Geʽez manuscripts (with some Amharic) of the British Library, Princeton, vHMML/EMML, the BnF, the Vatican, the Walters and others; 0.33 % of letters wrong on pages held out of the same manuscripts, an early checkpoint its maker expects to improve",
     "format": "kraken safetensors",
-    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 4e-05"
+    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 4e-05"
    },
    "card": {
     "architecture": "PPOCRv6Model medium",

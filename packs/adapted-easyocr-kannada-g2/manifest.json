@@ -98,7 +98,7 @@
     "from": "data/tseg/models/tseg1/best.pt",
     "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
    },
-   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+   "fetch": "../../segmenter/tseg-latn1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -129,7 +129,7 @@
     "licence": "Apache-2.0",
     "credit": "JaidedAI (EasyOCR): a line recogniser for printed Kannada (with Latin letters and digits), trained on lines rendered from fonts; manuscripts it never learned",
     "format": "PyTorch checkpoint (CRNN-CTC)",
-    "converted": "built with EasyOCR's own network classes (msocr.easyocr_net, Apache-2.0) and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 7.1e-05"
+    "converted": "built with EasyOCR's own network classes (msocr.easyocr_net, Apache-2.0) and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 7.1e-05"
    },
    "card": {
     "architecture": "EasyOCR generation 2 (VGG), BiLSTM x2 256",

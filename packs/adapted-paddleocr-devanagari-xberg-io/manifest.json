@@ -19,7 +19,7 @@
    "max_diff_from_pytorch": 9.059906005859375e-06,
    "licence": "CC BY-NC-SA 4.0",
    "run": "tseg1",
-   "fetch": "../pack-20261128b-p2-s1/segmenter.onnx"
+   "fetch": "../../segmenter/tseg1/segmenter.onnx"
   },
   "recogniser": {
    "file": "model.onnx",

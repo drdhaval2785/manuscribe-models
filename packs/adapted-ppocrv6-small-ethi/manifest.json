@@ -98,7 +98,7 @@
     "from": "data/tseg/models/tseg1/best.pt",
     "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
    },
-   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+   "fetch": "../../segmenter/tseg-latn1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -949,9 +949,9 @@
     "url": "https://zenodo.org/api/records/21788405/files/small.safetensors/content",
     "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
     "licence": "Apache-2.0",
-    "credit": "Benjamin Kiessling (ALMAnaCH, Inria Paris), for kraken: one recogniser of 44 languages in 10 scripts, handwritten and printed, trained on public and private data that its card lists; 5.4 % of letters wrong on its makers' test lines over all, Ge\u02bdez learned from printed lines it made itself only (0.3 % on those): on manuscripts it will read far worse",
+    "credit": "Benjamin Kiessling (ALMAnaCH, Inria Paris), for kraken: one recogniser of 44 languages in 10 scripts, handwritten and printed, trained on public and private data that its card lists; 5.4 % of letters wrong on its makers' test lines over all, Geʽez learned from printed lines it made itself only (0.3 % on those): on manuscripts it will read far worse",
     "format": "kraken safetensors",
-    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 2.4e-05"
+    "converted": "traced with kraken, exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 2.4e-05"
    },
    "card": {
     "architecture": "PPOCRv6Model small",

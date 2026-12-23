@@ -98,7 +98,7 @@
     "from": "data/tseg/models/tseg1/best.pt",
     "about": "Manuscribe's line segmenter, trained further on pages of this script whose lines people drew (msocr.pagegt), each dataset under CC BY 4.0, credited here"
    },
-   "fetch": "../adapted-catmus-medieval-1.6.0-latn1/segmenter.onnx"
+   "fetch": "../../segmenter/tseg-latn1/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -126,9 +126,9 @@
     "url": "https://huggingface.co/achimrabus/crnn-ctc-glagolitic/resolve/main/best_model.pt",
     "sha256": "ee2544d9f8e5de7bf9c153834bc02dd8d122315920851993f91fe7c8d152e613",
     "licence": "Apache-2.0",
-    "credit": "Achim Rabus (University of Freiburg), trained on Croatian Glagolitic manuscripts of the 14th and 15th centuries (Cod. Vind. Slav. 3, the Breviary of Vid of Omi\u0161alj; the second Beram Breviary; ground truth by Sanja Zub\u010di\u0107, Jagoda and Guido Kappel); 5.3 % of letters wrong on its validation lines; it writes a Latin transliteration, resolving the commonest abbreviations, not Glagolitic letters",
+    "credit": "Achim Rabus (University of Freiburg), trained on Croatian Glagolitic manuscripts of the 14th and 15th centuries (Cod. Vind. Slav. 3, the Breviary of Vid of Omišalj; the second Beram Breviary; ground truth by Sanja Zubčić, Jagoda and Guido Kappel); 5.3 % of letters wrong on its validation lines; it writes a Latin transliteration, resolving the commonest abbreviations, not Glagolitic letters",
     "format": "PyTorch checkpoint (CRNN-CTC)",
-    "converted": "built from its model_config.json and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |\u0394| 1.8e-05"
+    "converted": "built from its model_config.json and exported to ONNX (opset 17) by msocr.adapt; ONNX Runtime against the model max |Δ| 1.8e-05"
    },
    "card": {
     "architecture": "CRNN [12, 24, 48, 48] [2, 2, 0, 2], BiLSTM 3x256",
