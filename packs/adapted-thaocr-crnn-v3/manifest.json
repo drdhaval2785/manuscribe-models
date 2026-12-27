@@ -144,7 +144,7 @@
   },
   "recogniser_chars.json": {
    "sha256": "33952eee67b92283c1be3859c191d9bc5ad9b23a9f85a1323200a3eebf8a3ef6",
-   "bytes": 1169
+   "fetch": "../../recogniser/adapted/adapted-thaocr-crnn-v3/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (ThaOCR line recogniser (CRNN-CTC M v3)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",

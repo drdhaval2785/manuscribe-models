@@ -147,7 +147,7 @@
   },
   "recogniser_chars.json": {
    "sha256": "ebc560576f78da200dcde61615e1c7946caaa9bfa2d0bd4a601e8b3601e6a100",
-   "bytes": 3346
+   "fetch": "../../recogniser/adapted/adapted-paddle-ppocrv5-th/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 mobile (Thai)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",

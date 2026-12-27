@@ -107,7 +107,8 @@
     "contributions": [],
     "licence": "CC BY-NC-SA 4.0",
     "consent": "the developer's own manuscripts only; no contributed data"
-   }
+   },
+   "fetch": "../../segmenter/tseg2/segmenter.onnx"
   },
   "recogniser": {
    "file": "recogniser.onnx",
@@ -256,7 +257,8 @@
     "run": "full_e10_s1",
     "licence": "CC BY-SA 4.0",
     "consent": "openly licensed texts; no manuscript images"
-   }
+   },
+   "fetch": "../../spacer/full_e10_s1/spacer.onnx"
   }
  },
  "lm": {

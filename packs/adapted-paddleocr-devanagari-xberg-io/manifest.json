@@ -62,7 +62,7 @@
  "files": {
   "dict.txt": {
    "sha256": "d38810959dae4d0e16c4bdb6e1b000e645b7a43876f04cca746eac93c2b6c643",
-   "bytes": 512
+   "fetch": "../../recogniser/adapted/adapted-paddleocr-devanagari-xberg-io/dict.txt"
   },
   "pipeline.json": {
    "sha256": "dea67a2876d34b732ee7f045eb9e115c38a7c9501f50572723ffa1028a7a5e28",

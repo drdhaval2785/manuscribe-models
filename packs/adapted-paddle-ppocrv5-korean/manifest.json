@@ -147,7 +147,7 @@
   },
   "recogniser_chars.json": {
    "sha256": "8aa03fad51cd719c83590dfc4d7e3edea6f2a01f07a08fc476250f42322bb403",
-   "bytes": 83293
+   "fetch": "../../recogniser/adapted/adapted-paddle-ppocrv5-korean/recogniser_chars.json"
   }
  },
  "licence": "recogniser Apache-2.0 (PaddleOCR PP-OCRv5 mobile (Korean)); segmenter CC BY-NC-SA 4.0 (tseg-latn1)",
