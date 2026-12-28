@@ -31,7 +31,7 @@
     ],
     "meaning": "channel 0: baseline logit; 1 and 2: distance up and down from the baseline, divided by 64.0"
    },
-   "sha256": "65cc29c9ce782285be0211569beb3ea05e5173ccac7778bb789992425daa05d3",
+   "sha256": "aeb1a09bf4d9f541dc0f5c5c519214cbfa9a7c6647fefbbb84c1559a2c5223e8",
    "bytes": 7548882,
    "licence": "CC BY-NC-SA 4.0",
    "fetch": "../../segmenter/tseg2/segmenter.onnx",
@@ -306,8 +306,8 @@
     ],
     "meaning": "logit of a word space after each letter; those of any padding are ignored"
    },
-   "sha256": "d1679855171f9be8cd1a50e7a236d3a48070395a7f5f2fb641852b09580eef5e",
-   "bytes": 13349873,
+   "sha256": "d46f56ae7eda84f36ad3656d8b5571421afcbdf0ab20dd152fe25cf7cfaa5dc6",
+   "bytes": 13352928,
    "licence": "CC BY-SA 4.0",
    "fetch": "../../spacer/full_e10_s1/spacer.onnx",
    "card": {
@@ -337,7 +337,8 @@
     "folder": "/Users/Shared/drdhaval2785/sanskrit-lexica-for-annotation",
     "files": 115,
     "sha256": "52dea066e9967ae6cdd6958dbfa36ab29e29215a74b8989514220f1d97c74bb8",
-    "licence": "CC BY-NC-SA 4.0"
+    "licence": "CC BY-NC-SA 4.0",
+    "fetch": "../../language_model/sanskrit/lm-20261128b/lexica.bin.gz"
    },
    {
     "name": "own",
@@ -538,7 +539,8 @@
      }
     ],
     "sha256": "339a9b9183b3af5d28f8a48c23e28d594368df6a7f0a22a833f1ad5b8941036e",
-    "licence": "CC BY-NC-SA 4.0"
+    "licence": "CC BY-NC-SA 4.0",
+    "fetch": "../../language_model/sanskrit/lm-20261128b/own.bin.gz"
    }
   ],
   "decoding": {
