@@ -151,7 +151,9 @@
         "accuracy": [],
         "classes": 65
       },
-      "fetch": "../../recogniser/adapted/pracalit-iast-1.0/recogniser.onnx"
+      "fetch": "../../recogniser/adapted/pracalit-iast-1.0/recogniser.onnx",
+      "inputScript": "newa-Newa",
+      "outputScript": "iast-IAST"
     },
     "spacer": {
       "file": "spacer.onnx",
@@ -186,7 +188,8 @@
         "run": "full_e10_s1",
         "licence": "CC BY-SA 4.0",
         "consent": "openly licensed texts; no manuscript images"
-      }
+      },
+      "trainedScript": "deva-Deva"
     }
   },
   "lm": {
@@ -209,7 +212,8 @@
         "files": 115,
         "sha256": "52dea066e9967ae6cdd6958dbfa36ab29e29215a74b8989514220f1d97c74bb8",
         "licence": "CC BY-NC-SA 4.0",
-        "fetch": "../../language_model/sanskrit/lm-20261128b/lexica.bin.gz"
+        "fetch": "../../language_model/sanskrit/lm-20261128b/lexica.bin.gz",
+        "trainedScript": "deva-Deva"
       },
       {
         "name": "own",
@@ -411,7 +415,8 @@
         ],
         "sha256": "339a9b9183b3af5d28f8a48c23e28d594368df6a7f0a22a833f1ad5b8941036e",
         "licence": "CC BY-NC-SA 4.0",
-        "fetch": "../../language_model/sanskrit/lm-20261128b/own.bin.gz"
+        "fetch": "../../language_model/sanskrit/lm-20261128b/own.bin.gz",
+        "trainedScript": "deva-Deva"
       }
     ],
     "decoding": {
