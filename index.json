@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T10:25:16",
+ "updated": "2026-12-29T10:56:23",
  "software": {
   "devanagari-manuscript-ocr": "0.14.3",
   "repository": "https://github.com/drdhaval2785/devanagari-manuscript-ocr"
@@ -30,7 +30,8 @@
   "th-Thai": "adapted-paddle-ppocrv5-th",
   "kn-Knda": "adapted-easyocr-kannada-g2",
   "deva-Deva": "adapted-paddleocr-devanagari-official",
-  "sa-Shrd": "pack-20261228-sa-Shrd"
+  "sa-Shrd": "pack-20261228-sa-Shrd",
+  "sa-Newa": "adapted-pracalit-iast-1.0"
  },
  "packs": [
   {
@@ -643,7 +644,7 @@
    "pipeline_version": 2,
    "spacer_version": null,
    "needs": {},
-   "bytes": 15554779,
+   "bytes": 15557303,
    "models": {
     "segmenter": "printseg1",
     "recogniser": "printed1"
@@ -659,7 +660,7 @@
    "pipeline_version": 2,
    "spacer_version": 1,
    "needs": {},
-   "bytes": 28892307,
+   "bytes": 28898488,
    "models": {
     "segmenter": "tseg2",
     "recogniser": "pool4b",
@@ -733,7 +734,7 @@
   {
    "id": "pack-20261223-sa-Shrd",
    "manifest": "packs/pack-20261223-sa-Shrd/manifest.json",
-   "created": "2026-12-23T19:03:54",
+   "created": "2026-12-23T19:05:42",
    "script": "sa-Shrd",
    "origin": "manuscribe",
    "pipeline_version": 2,
@@ -743,7 +744,7 @@
     "pipeline_version": 2,
     "spacer_version": 1
    },
-   "bytes": 50822395,
+   "bytes": 28875283,
    "models": {
     "segmenter": "tseg2",
     "recogniser": "sharada8",
@@ -754,17 +755,13 @@
   {
    "id": "pack-20261224-sa-Shrd",
    "manifest": "packs/pack-20261224-sa-Shrd/manifest.json",
-   "created": "2026-12-24T09:32:37",
+   "created": "2026-12-24T09:35:47",
    "script": "sa-Shrd",
    "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
-   "needs": {
-    "runtime": "onnxruntime-web-1.31.1",
-    "pipeline_version": 2,
-    "spacer_version": 1
-   },
-   "bytes": 18123,
+   "needs": {},
+   "bytes": 28892280,
    "models": {
     "segmenter": "tseg2",
     "recogniser": "sharada9",
@@ -775,17 +772,13 @@
   {
    "id": "pack-20261224-sa-Shrdb",
    "manifest": "packs/pack-20261224-sa-Shrdb/manifest.json",
-   "created": "2026-12-24T18:34:21",
+   "created": "2026-12-24T18:35:54",
    "script": "sa-Shrd",
    "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
-   "needs": {
-    "runtime": "onnxruntime-web-1.31.1",
-    "pipeline_version": 2,
-    "spacer_version": 1
-   },
-   "bytes": 19470,
+   "needs": {},
+   "bytes": 28912374,
    "models": {
     "segmenter": "tseg2",
     "recogniser": "sharada11",
@@ -801,18 +794,35 @@
    "origin": "manuscribe",
    "pipeline_version": 2,
    "spacer_version": 1,
-   "needs": {
-    "runtime": "onnxruntime-web-1.31.1",
-    "pipeline_version": 2,
-    "spacer_version": 1
-   },
-   "bytes": 50842132,
+   "needs": {},
+   "bytes": 28912374,
    "models": {
     "segmenter": "tseg2",
     "recogniser": "sharada12",
     "spacer": "full_e10_s1"
    },
    "licence": "segmenter, recogniser, language model CC BY-NC-SA 4.0; spacer CC BY-SA 4.0"
+  },
+  {
+   "id": "adapted-pracalit-iast-1.0",
+   "manifest": "packs/adapted-pracalit-iast-1.0/manifest.json",
+   "created": "2026-12-29T10:55:32",
+   "script": "sa-Newa",
+   "origin": "adapted",
+   "pipeline_version": 3,
+   "spacer_version": 1,
+   "needs": {
+    "runtime": "onnxruntime-web-1.31.1",
+    "pipeline_version": 3,
+    "spacer_version": 1
+   },
+   "bytes": 39081354,
+   "models": {
+    "segmenter": "tseg2",
+    "recogniser": "Pracalit Kraken OCR (IAST output)",
+    "spacer": "full_e10_s1"
+   },
+   "licence": "segmenter, language model CC BY-NC-SA 4.0; recogniser CC BY 4.0; spacer CC BY-SA 4.0"
   }
  ],
  "runtimes": {

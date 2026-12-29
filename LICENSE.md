@@ -27,7 +27,7 @@ parameter files beside them) are licensed per model; each pack's `manifest.json`
   converted from kraken to ONNX, so that a work made from it is shared alike; its segmenter is the Latin pack's.
   adapted-ppocrv6-small-… (Arabic, Hebrew, Syriac, Church Slavonic, Georgian, Classical Armenian, Geʽez, Malayalam):
   PP-OCRv6 (small) for kraken by Benjamin Kiessling (ALMAnaCH, Inria Paris; Apache-2.0,
-  https://doi.org/10.5281/zenodo.21788405), converted from kraken to ONNX and kept once, in `shared/ppocrv6-small/`,
+  https://doi.org/10.5281/zenodo.21788405), converted from kraken to ONNX and kept once, in `recogniser/adapted/ppocrv6-small/`,
   for every pack that reads with it; their segmenter is the Latin pack's, fetched from its folder.
   adapted-ppocrv6-ethiopic-medium: Teodor Bors's fine-tune of PP-OCRv6 (medium) for Geʽez manuscripts (Apache-2.0,
   https://doi.org/10.5281/zenodo.22757232). adapted-sinai-samaritan-v4: a kraken recogniser for Samaritan Pentateuch
