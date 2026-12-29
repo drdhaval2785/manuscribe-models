@@ -425,7 +425,7 @@
   },
   "files": {
     "pipeline.json": {
-      "sha256": "3eb35e43a494d8cf3d2e1ab19245d7adcada7c9a1822c3c7a9d8d0b4573f034f",
+      "sha256": "8e5e7fb8d4b6f3aaa8cebcafd4a4b93255d57fdb32ce01c8357c5e6d4f811ebd",
       "bytes": 1928,
       "fetch": "../../pipeline/v2/pipeline.json"
     },
